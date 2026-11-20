@@ -405,7 +405,7 @@ const recipeData = {
  "tonyutantan-soup": {
    title: "お店クオリティの痩せる豆乳坦々スープ",
    subtitle: "ひと手間でダイエット食の域を超える！濃厚で奥深い至高の旨辛スープ",
-   image: "images/豆乳担々スープ.jpg",
+   image: "images/豆乳坦々スープ.jpg",
    ingredients: [
      { name: "キャベツ", amount: "1/4玉" },
      { name: "ニラ", amount: "一袋" },
