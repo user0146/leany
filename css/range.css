@@ -15,7 +15,6 @@
    align-items: center;
    justify-content: space-between;
    padding: 15px 20px;
-   background: var(--mint);
 }
 .range-recipe-page .header-title {
    margin: 0;
@@ -95,8 +94,7 @@ body {
  padding: 24px 16px 50px;
 }
 .microwave-intro {
- background: var(--cream);
- border: 2px solid var(--mint);
+ 
  border-radius: 20px;
  padding: 24px 16px;
  text-align: center;

@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   
+
   // =====================================
   // ④ レシピの絞り込み機能
   // =====================================
@@ -136,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // レシピを絞り込む
       recipeLinks.forEach(link => {
+
         const category = link.dataset.category;
 
         if (selectedCategory === 'all' || category === selectedCategory) {
@@ -143,10 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           link.hidden = true;
         }
+
       });
 
     });
   });
+
 
 
 
