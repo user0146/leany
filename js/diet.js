@@ -545,84 +545,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const gridEl = document.createElement("div");
 
-    gridEl.style.display = "grid";
+gridEl.className = "cat-grid";
 
-    gridEl.style.gridTemplateColumns = "repeat(auto-fill, minmax(260px, 1fr))";
+Object.keys(recipeData).forEach(key => {
+  const data = recipeData[key];
 
-    gridEl.style.gap = "20px";
+  gridEl.appendChild(createRecipeCard({
+    href: `recipe/${key}.html`,
+    image: data.image,
+    title: data.title,
+    description: data.subtitle || ""
+  }));
+});
 
-    gridEl.style.marginBottom = "40px";
-
-    Object.keys(recipeData).forEach(key => {
-
-      const data = recipeData[key];
-
-      const card = document.createElement("article");
-
-      card.className = "recipe-card";
-
-      card.style.background = "#fff";
-
-      card.style.borderRadius = "12px";
-
-      card.style.overflow = "hidden";
-
-      card.style.boxShadow = "0 3px 10px rgba(0,0,0,0.06)";
-
-      card.style.display = "flex";
-
-      card.style.flexDirection = "column";
-
-      card.style.cursor = "pointer";
-
-      card.style.transition = "transform 0.2s, box-shadow 0.2s";
-
-      card.onmouseenter = () => {
-
-        card.style.transform = "translateY(-4px)";
-
-        card.style.boxShadow = "0 6px 18px rgba(0,0,0,0.1)";
-
-      };
-
-      card.onmouseleave = () => {
-
-        card.style.transform = "translateY(0)";
-
-        card.style.boxShadow = "0 3px 10px rgba(0,0,0,0.06)";
-
-      };
-
-      card.onclick = () => {
-
-        window.location.href = `recipe/${key}.html`;
-
-      };
-
-      const imgHTML = data.image 
-
-        ? `<div style="width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #eee;">
-<img src="${data.image}" alt="${data.title}" style="width: 100%; height: 100%; object-fit: cover;">
-</div>` 
-
-        : `<div style="width: 100%; aspect-ratio: 4/3; background: #ddd; display: flex; align-items: center; justify-content: center; color: #777; font-size: 0.9rem;">No Image</div>`;
-
-      card.innerHTML = `
-
-        ${imgHTML}
-<div style="padding: 16px; display: flex; flex-direction: column; flex-grow: 1;">
-<h3 style="font-size: 1rem; color: #2d5a43; margin-bottom: 6px; line-height: 1.4;">${data.title}</h3>
-<p style="font-size: 0.8rem; color: #666; margin-bottom: 12px; flex-grow: 1; line-height: 1.5;">${data.subtitle || ""}</p>
-<span style="display: inline-block; text-align: center; background: #88c9b3; color: #2d5a43; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; align-self: flex-start;">レシピを見る</span>
-</div>
-
-      `;
-
-      gridEl.appendChild(card);
-
-    });
-
-    container.appendChild(gridEl);
+container.appendChild(gridEl);
 
     // 一覧画面ではコツを表示する
 
