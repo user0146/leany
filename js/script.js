@@ -135,10 +135,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const selectedCategory = button.dataset.filter;
 
       // レシピを絞り込む
-      recipeLinks.forEach(link => {
-        const card = link.querySelector('.recipe-card') || link;
-        link.hidden = value !== 'all' && card.dataset.category !== value;
-      });
+     recipeLinks.forEach(link => {
+  const card = link.querySelector('.recipe-card') || link;
+
+  link.hidden =
+    selectedCategory !== 'all' &&
+    card.dataset.category !== selectedCategory;
+});
 
     });
   });
