@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   
+
   // =====================================
   // ④ レシピの絞り込み機能
   // =====================================
@@ -135,16 +136,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const selectedCategory = button.dataset.filter;
 
       // レシピを絞り込む
-     recipeLinks.forEach(link => {
-  const card = link.querySelector('.recipe-card') || link;
+      recipeLinks.forEach(link => {
 
-  link.hidden =
-    selectedCategory !== 'all' &&
-    card.dataset.category !== selectedCategory;
-});
+        const category = link.dataset.category;
+
+        if (selectedCategory === 'all' || category === selectedCategory) {
+          link.hidden = false;
+        } else {
+          link.hidden = true;
+        }
+
+      });
 
     });
   });
+
 
 
 

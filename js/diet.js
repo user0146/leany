@@ -360,7 +360,7 @@ const recipeData = {
  "sakekinoko-deshijyouyu": {
    title: "栄養満点＆ヘルシー！！鮭ときのこだし醤油丼",
    subtitle: "糖質や脂質を控えたいときにおすすめ！！",
-   image: "images/鮭ときのこだし醤油丼.jpg",
+   image: "images/鮭ときのこだし醬油丼.jpg",
    ingredients: [
      { name: "鮭", amount: "一切れ" },
      { name: "えのき", amount: "1/3" },
@@ -545,22 +545,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const gridEl = document.createElement("div");
 
-    gridEl.className = "cat-grid";
+gridEl.className = "cat-grid";
 
-    Object.keys(recipeData).forEach(key => {
+Object.keys(recipeData).forEach(key => {
+  const data = recipeData[key];
 
-      const data = recipeData[key];
+  gridEl.appendChild(createRecipeCard({
+    href: `recipe/${key}.html`,
+    image: data.image,
+    title: data.title,
+    description: data.subtitle || ""
+  }));
+});
 
-      gridEl.appendChild(createRecipeCard({
-        href: `recipe/${key}.html`,
-        image: data.image,
-        title: data.title,
-        description: data.subtitle || ""
-      }));
-
-    });
-
-    container.appendChild(gridEl);
+container.appendChild(gridEl);
 
     // 一覧画面ではコツを表示する
 

@@ -1,6 +1,7 @@
-// レシピ一覧のカードを作る共通の部品
-// ダイエット（diet.js）・〇〇だけ（only.js）・レンジ（range.js）の一覧ページで使います。
+﻿// レシピ一覧のカードを作る共通の部品
+// ダイエット・〇〇だけ・レンジの一覧ページで使います。
 // 見た目は css/category.css で決まります。
+
 function createRecipeCard({ href, image, title, description }) {
   const card = document.createElement("a");
   card.className = "cat-card";
@@ -8,12 +9,13 @@ function createRecipeCard({ href, image, title, description }) {
 
   const imageBox = document.createElement("div");
   imageBox.className = "cat-card-img";
+
   if (image) {
     const img = document.createElement("img");
     img.src = image;
     img.alt = title;
     img.loading = "lazy";
-    img.onerror = () => img.remove(); // 画像が見つからないときは、灰色の枠だけにする
+    img.onerror = () => img.remove();
     imageBox.appendChild(img);
   }
 
@@ -22,7 +24,7 @@ function createRecipeCard({ href, image, title, description }) {
 
   const heading = document.createElement("h3");
   heading.className = "cat-card-title";
-  heading.textContent = title; // textContentなので、入力した文字がそのまま表示される
+  heading.textContent = title;
 
   const desc = document.createElement("p");
   desc.className = "cat-card-desc";
@@ -34,5 +36,6 @@ function createRecipeCard({ href, image, title, description }) {
 
   body.append(heading, desc, pill);
   card.append(imageBox, body);
+
   return card;
 }
