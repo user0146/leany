@@ -72,6 +72,29 @@
 <!-- 料理一覧が表示されるセクション -->
 <section class="dish-section" id="dish-section">
   <h2 class="section-heading" id="category-title">料理一覧</h2>
+
+  <!-- カテゴリーフィルター（材料4つ以内レシピと同じクラス構成） -->
+  <div class="filters">
+    <button class="filter active" data-filter="all" type="button">
+      すべて
+    </button>
+    <button class="filter" data-filter="seasoned" type="button">
+      味付き商品
+    </button>
+    <button class="filter" data-filter="canned" type="button">
+      缶詰
+    </button>
+    <button class="filter" data-filter="frozen" type="button">
+      コンビニ冷凍食品
+    </button>
+    <button class="filter" data-filter="vegetables" type="button">
+      カット野菜
+    </button>
+  </div>
+
+  <div id="dish-list" class="cat-grid"></div>
+</section>
+
   <div id="dish-list" class="dish-list"></div>
 </section>
 <!-- 料理名を押すとレシピが表示される -->
