@@ -18,6 +18,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -26,6 +27,7 @@ body {
   background-color: #fff7d2;
   color: #333;
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 img {
@@ -1200,8 +1202,9 @@ margin-top: 10px;
 .menu-hero {
   text-align: center;
   min-height: 540px;
-  padding: 20px;
+  padding: 20px 20px 24px;
   position: relative;
+  overflow: hidden;
 }
 
 .benefits {
@@ -1245,7 +1248,6 @@ margin-top: 10px;
 
   .hero-photo {
     width: 100%;
-    max-width: 450px;
     height: auto;
   }
 }
@@ -1555,7 +1557,11 @@ margin-top: 10px;
 
 /* レスポンシブ対応 */
 @media (max-width: 600px) {
- .recipe-grid, .-recipes-grid, .diet-tips-grid, .recommend-grid, .tips-list {
-   grid-template-columns: 1fr;
- }
+  .cat-grid, .recipe-grid, .latest-recipes-grid, .diet-tips-grid, .recommend-grid, .tips-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-grid {
+    padding: 0 12px;
+  }
 }

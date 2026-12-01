@@ -1,7 +1,6 @@
 
 const recipeData = {
  "tofu-cheese": {
-  category: "おかず", 
    title: "豆腐のお好み焼きボウル",
    subtitle: "ヘルシーで満足感たっぷり",
    image: "images/豆腐お好み焼きボウル.jpg",
@@ -491,176 +490,149 @@ const recipeData = {
 };
 
 // ==========================================================
-
 // 画面の表示を制御するメインの処理
-
 // ==========================================================
-
 document.addEventListener("DOMContentLoaded", () => {
-
   const container = document.getElementById("all-recipes-container");
-
   if (!container) return;
 
-  // HTML側にあるコツのセクションを取得
-
   const dietTipsSection = document.querySelector(".diet-tips-section");
-
   const recommendSection = document.querySelector(".recommend-section");
 
-  // URLから ?id=... を取得
-
   const urlParams = new URLSearchParams(window.location.search);
-
   const selectedId = urlParams.get("id");
 
   if (selectedId && recipeData[selectedId]) {
-
     // 【詳細表示モード】
-
     location.replace("recipe/" + selectedId + ".html");
-
   } else {
-
     // 【一覧表示モード】
-
     renderRecipeList();
-
   }
 
   // 1. レシピカード一覧 ＋ コツの表示
-
   function renderRecipeList() {
-
     container.innerHTML = "";
 
-    const titleHeading = document.createElement("h2");
-
-    titleHeading.className = "section-title";
-
-    titleHeading.textContent = "ダイエットレシピ一覧";
-
-    titleHeading.style.marginBottom = "20px";
-
-    container.appendChild(titleHeading);
-
     const gridEl = document.createElement("div");
+    gridEl.className = "cat-grid";
 
-gridEl.className = "cat-grid";
+    // レシピごとのカテゴリー
+    const recipeCategories = {
+      "tofu-cheese": "おかず", // ※HTMLのボタンに合わせて「おかず」か「粉物」に調整してください
+      "tonyu-enoki": "おかず",
+      "tyoukatu-doria": "ごはん",
+      "oatmeal": "汁物",
+      "kimuchi-rice": "ごはん",
+      "enoki-cheese": "おかず",
+      "shyoga-soup": "汁物",
+      "kim-tonpei": "おかず",
+      "tamachiki-salada": "おかず",
+      "moya-kimuchinatto": "おかず",
+      "rose-harusame": "麺",
+      "natto-soborodon": "ごはん",
+      "hikiniku-bibinva": "ごはん",
+      "tomatocheese-rezotto": "ごはん",
+      "sweet-potatocake": "スイーツ",
+      "kinako-chocomochi": "スイーツ",
+      "yamaimotororo-teppan": "おかず",
+      "sakekinoko-deshijyouyu": "ごはん",
+      "cream-rezooto": "ごはん",
+      "tonyutantan-soup": "汁物",
+      "to-fu-steak": "おかず",
+      "nikumiso-salada": "おかず",
+      "natsukyabe-salada": "おかず"
+    };
 
-Object.keys(recipeData).forEach(key => {
-  const data = recipeData[key];
+    Object.keys(recipeData).forEach(key => {
+      const data = recipeData[key];
+      const categoryName = recipeCategories[key] || data.category || "おかず"; // ★追加
+      const card = createRecipeCard({
+        href: `recipe/${key}.html`,
+        image: data.image,
+        title: data.title,
+        description: data.subtitle || "",
+        category: categoryName
+      });
 
-  gridEl.appendChild(createRecipeCard({
-    href: `recipe/${key}.html`,
-    image: data.image,
-    title: data.title,
-    description: data.subtitle || ""
-  }));
-});
+      // ★画像枠(.cat-card-img)の中に直接バッジを追加する
+      const imageBox = card.querySelector(".cat-card-img");
+      if (imageBox && !imageBox.querySelector(".cat-badge")) {
+        const badge = document.createElement("span");
+        badge.className = "cat-badge";
+        badge.textContent = categoryName;
+        imageBox.appendChild(badge);
+      }
 
-container.appendChild(gridEl);
+      // script.js と連携するためのクラスとカテゴリーを付与
+      card.classList.add("recipe-link");
+      card.dataset.category = recipeCategories[key] || data.category || "おかず";
 
-    // 一覧画面ではコツを表示する
+      gridEl.appendChild(card);
+    });
+
+    container.appendChild(gridEl);
 
     if (dietTipsSection) dietTipsSection.style.display = "block";
-
     if (recommendSection) recommendSection.style.display = "block";
-
   }
 
   // 2. 個別レシピ詳細の表示
-
   function renderRecipeDetail(key) {
-
     const data = recipeData[key];
-
     container.innerHTML = "";
 
-    // 詳細画面ではコツを非表示にしてすっきりさせる
-
     if (dietTipsSection) dietTipsSection.style.display = "none";
-
     if (recommendSection) recommendSection.style.display = "none";
 
-    // 一覧に戻るボタン
-
     const backLink = document.createElement("a");
-
     backLink.href = "diet.html";
-
     backLink.textContent = "← ダイエットレシピ一覧に戻る";
-
     backLink.style.display = "inline-block";
-
     backLink.style.marginBottom = "20px";
-
     backLink.style.color = "#2d5a43";
-
     backLink.style.fontWeight = "bold";
-
     backLink.style.textDecoration = "none";
-
     backLink.style.padding = "8px 14px";
-
     backLink.style.background = "#e8f5ee";
-
     backLink.style.borderRadius = "20px";
-
     container.appendChild(backLink);
 
     const recipeItem = document.createElement("div");
-
     recipeItem.className = "recipe-item-block";
-
     recipeItem.style.padding = "24px";
-
     recipeItem.style.background = "#fff";
-
     recipeItem.style.borderRadius = "14px";
-
     recipeItem.style.border = "1px solid #f0e9dc";
-
     recipeItem.style.boxShadow = "0 4px 14px rgba(72, 81, 56, 0.06)";
 
     let ingredientsHTML = "";
-
     data.ingredients.forEach(item => {
-
       const amountText = item.amount ? `： ${item.amount}` : "";
-
       ingredientsHTML += `<li><span class="ing-name">${item.name}</span><span class="ing-amount">${amountText}</span></li>`;
-
     });
 
     let stepsHTML = "";
-
     data.recipe.forEach(step => {
-
       stepsHTML += `<li>${step}</li>`;
-
     });
 
     const imageHTML = data.image ? `<div class="recipe-image-container"><img src="${data.image}" alt="${data.title}"></div>` : "";
 
     recipeItem.innerHTML = `
-<h2 class="recipe-title-text" style="font-size: 1.5rem; color: #2d5a43; margin-bottom: 5px;">${data.title}</h2>
-<p class="recipe-subtitle-text" style="color: #666; font-style: italic; margin-bottom: 15px;">${data.subtitle || ""}</p>
-
+      <h2 class="recipe-title-text" style="font-size: 1.5rem; color: #2d5a43; margin-bottom: 5px;">${data.title}</h2>
+      <p class="recipe-subtitle-text" style="color: #666; font-style: italic; margin-bottom: 15px;">${data.subtitle || ""}</p>
       ${imageHTML}
-<section class="recipe-section">
-<h3 style="font-size: 1rem; border-left: 4px solid #88c9b3; padding-left: 10px; margin: 20px 0 12px; color: #2d5a43;">材料</h3>
-<ul class="ingredient-list">${ingredientsHTML}</ul>
-</section>
-<section class="recipe-section">
-<h3 style="font-size: 1rem; border-left: 4px solid #88c9b3; padding-left: 10px; margin: 20px 0 12px; color: #2d5a43;">作り方</h3>
-<ol class="step-list">${stepsHTML}</ol>
-</section>
-
+      <section class="recipe-section">
+        <h3 style="font-size: 1rem; border-left: 4px solid #88c9b3; padding-left: 10px; margin: 20px 0 12px; color: #2d5a43;">材料</h3>
+        <ul class="ingredient-list">${ingredientsHTML}</ul>
+      </section>
+      <section class="recipe-section">
+        <h3 style="font-size: 1rem; border-left: 4px solid #88c9b3; padding-left: 10px; margin: 20px 0 12px; color: #2d5a43;">作り方</h3>
+        <ol class="step-list">${stepsHTML}</ol>
+      </section>
     `;
 
     container.appendChild(recipeItem);
-
   }
-
 });
