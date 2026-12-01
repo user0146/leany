@@ -533,8 +533,8 @@ document.addEventListener("DOMContentLoaded", () => {
       "natto-soborodon": "ごはん",
       "hikiniku-bibinva": "ごはん",
       "tomatocheese-rezotto": "ごはん",
-      "sweet-potatocake": "デザート",
-      "kinako-chocomochi": "デザート",
+      "sweet-potatocake": "スイーツ",
+      "kinako-chocomochi": "スイーツ",
       "yamaimotororo-teppan": "おかず",
       "sakekinoko-deshijyouyu": "ごはん",
       "cream-rezooto": "ごはん",
@@ -546,12 +546,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Object.keys(recipeData).forEach(key => {
       const data = recipeData[key];
+      const categoryName = recipeCategories[key] || data.category || "おかず"; // ★追加
       const card = createRecipeCard({
         href: `recipe/${key}.html`,
         image: data.image,
         title: data.title,
-        description: data.subtitle || ""
+        description: data.subtitle || "",
+        category: categoryName
       });
+
+      // ★画像枠(.cat-card-img)の中に直接バッジを追加する
+      const imageBox = card.querySelector(".cat-card-img");
+      if (imageBox && !imageBox.querySelector(".cat-badge")) {
+        const badge = document.createElement("span");
+        badge.className = "cat-badge";
+        badge.textContent = categoryName;
+        imageBox.appendChild(badge);
+      }
 
       // script.js と連携するためのクラスとカテゴリーを付与
       card.classList.add("recipe-link");
