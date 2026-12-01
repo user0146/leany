@@ -66,45 +66,36 @@
 <div id="menu-overlay" class="menu-overlay"></div>
 <main class="only-main">
 <section class="page-intro">
-<p class="intro-label">EASY COOKING</p>
-<h1>〇〇だけレシピ</h1>
-<p>
-  身近な食材で、簡単おいしい料理！</p>
+<h2>〇〇だけレシピ</h2>
 </section>
 
-<!-- 4つのカテゴリー -->
-<section class="category-section" id="categories">
-<h2 class="section-heading">カテゴリーから選ぶ</h2>
-<div class="category-grid">
-<button class="category-card" data-category="seasoned">
-<span class="category-icon">🍗</span>
-<span>味付き商品</span>
-<small>サラダチキンなど</small>
-</button>
-<button class="category-card" data-category="canned">
-<span class="category-icon">🥫</span>
-<span>缶詰</span>
-<small>ツナ缶・サバ缶など</small>
-</button>
-<button class="category-card" data-category="frozen">
-<span class="category-icon">❄️</span>
-<span>コンビニ冷凍食品</span>
-<small>冷凍食品をアレンジ</small>
-</button>
-<button class="category-card" data-category="vegetables">
-<span class="category-icon">🥬</span>
-<span>カット野菜</span>
-<small>野菜を手軽に活用</small>
-</button>
-</div>
+<!-- 料理一覧が表示されるセクション -->
+<section class="dish-section" id="dish-section">
+  <h2 class="section-heading" id="category-title">料理一覧</h2>
+
+  <!-- カテゴリーフィルター（材料4つ以内レシピと同じクラス構成） -->
+  <div class="filters">
+    <button class="filter active" data-filter="all" type="button">
+      すべて
+    </button>
+    <button class="filter" data-filter="seasoned" type="button">
+      味付き商品
+    </button>
+    <button class="filter" data-filter="canned" type="button">
+      缶詰
+    </button>
+    <button class="filter" data-filter="frozen" type="button">
+      コンビニ冷凍食品
+    </button>
+    <button class="filter" data-filter="vegetables" type="button">
+      カット野菜
+    </button>
+  </div>
+
+  <div id="dish-list" class="cat-grid"></div>
 </section>
-<!-- カテゴリーを押すと料理名が表示される -->
-<section class="dish-section" id="dish-section" hidden>
-<h2 class="section-heading" id="category-title">
-           料理一覧
-</h2>
-<p class="section-description">気になる料理を選んでね！</p>
-<div id="dish-list" class="dish-list"></div>
+
+  <div id="dish-list" class="dish-list"></div>
 </section>
 <!-- 料理名を押すとレシピが表示される -->
 <section class="recipe-detail" id="recipe-detail" hidden>
