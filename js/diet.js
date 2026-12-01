@@ -1,7 +1,6 @@
 
 const recipeData = {
  "tofu-cheese": {
-  category: "おかず", 
    title: "豆腐のお好み焼きボウル",
    subtitle: "ヘルシーで満足感たっぷり",
    image: "images/豆腐お好み焼きボウル.jpg",
@@ -529,44 +528,39 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 1. レシピカード一覧 ＋ コツの表示
-
   function renderRecipeList() {
-
     container.innerHTML = "";
 
     const titleHeading = document.createElement("h2");
-
     titleHeading.className = "section-title";
-
     titleHeading.textContent = "ダイエットレシピ一覧";
-
     titleHeading.style.marginBottom = "20px";
-
     container.appendChild(titleHeading);
 
     const gridEl = document.createElement("div");
+    gridEl.className = "cat-grid";
 
-gridEl.className = "cat-grid";
+    Object.keys(recipeData).forEach(key => {
+      const data = recipeData[key];
 
-Object.keys(recipeData).forEach(key => {
-  const data = recipeData[key];
+      const card = createRecipeCard({
+        href: `recipe/${key}.html`,
+        image: data.image,
+        title: data.title,
+        description: data.subtitle || ""
+      });
 
-  gridEl.appendChild(createRecipeCard({
-    href: `recipe/${key}.html`,
-    image: data.image,
-    title: data.title,
-    description: data.subtitle || ""
-  }));
-});
+      // ★共通の script.js が絞り込みできるようにクラスとカテゴリーを付与
+      card.classList.add("recipe-link");
+      card.dataset.category = data.category || "";
 
-container.appendChild(gridEl);
+      gridEl.appendChild(card);
+    });
 
-    // 一覧画面ではコツを表示する
+    container.appendChild(gridEl);
 
     if (dietTipsSection) dietTipsSection.style.display = "block";
-
     if (recommendSection) recommendSection.style.display = "block";
-
   }
 
   // 2. 個別レシピ詳細の表示

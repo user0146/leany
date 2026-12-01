@@ -119,7 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ④ レシピの絞り込み機能
   // =====================================
   const filterButtons = document.querySelectorAll('.filter');
-  const recipeLinks = document.querySelectorAll('.recipe-link');
 
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
@@ -134,6 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 選択されたカテゴリーを取得
       const selectedCategory = button.dataset.filter;
+
+    const recipeLinks = document.querySelectorAll('.recipe-link');
+
 
       // レシピを絞り込む
       recipeLinks.forEach(link => {
