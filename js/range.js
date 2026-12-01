@@ -26,7 +26,7 @@ const recipes = window.rangeRecipes=[
     description: "レンジで簡単に作れる、肉うどんです。",
     ingredients: [
       "冷凍うどん:１玉",
-      "豚小間切れ肉:８０ｇ",
+      "豚小間切れ肉:８０g",
       "めんつゆ:大さじ２",
       "水:２００㎖",
       "砂糖:小さじ１"
