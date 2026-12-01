@@ -1,6 +1,7 @@
 
 const recipeData = {
  "tofu-cheese": {
+  category: "おかず", 
    title: "豆腐のお好み焼きボウル",
    subtitle: "ヘルシーで満足感たっぷり",
    image: "images/豆腐お好み焼きボウル.jpg",
