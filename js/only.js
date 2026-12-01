@@ -738,115 +738,86 @@ document.addEventListener("DOMContentLoaded", () => {
            }
        ]
    };
-   const categoryNames = {
-       seasoned: "🍗 味付き商品",
-       canned: "🥫 缶詰",
-       frozen: "❄️ コンビニ冷凍食品",
-       vegetables: "🥬 カット野菜"
-   };
-   const categorySection =
-       document.getElementById("categories");
-   const dishSection =
-       document.getElementById("dish-section");
-   const dishList =
-       document.getElementById("dish-list");
-   const recipeDetail =
-       document.getElementById("recipe-detail");
-   const backToDishes =
-       document.getElementById("back-to-dishes");
-   const backToCategories =
-       document.getElementById("back-to-categories");
-   let currentCategory = "seasoned";
-   // 料理名一覧を表示
-   function showDishes(category) {
-    currentCategory = category;
-    document.getElementById("category-title").textContent =
-        categoryNames[category];
+const categoryNames = {
+    seasoned: "🍗 味付き商品",
+    canned: "🥫 缶詰",
+    frozen: "❄️ コンビニ冷凍食品",
+    vegetables: "🥬 カット野菜"
+};
+
+const dishSection = document.getElementById("dish-section");
+const dishList = document.getElementById("dish-list");
+const recipeDetail = document.getElementById("recipe-detail");
+const backToDishes = document.getElementById("back-to-dishes");
+
+// すべての料理一覧を表示
+function showAllDishes() {
+    document.getElementById("category-title").textContent = "料理一覧";
     dishList.replaceChildren();
     dishList.className = "cat-grid";
-    recipes[category].forEach((recipe, index) => {
-        dishList.appendChild(createRecipeCard({
-            href: `recipe/only-${category}-${String(index + 1).padStart(2, "0")}.html`,
-            image: recipe.image,
-            title: recipe.title,
-            description: recipe.description
-        }));
+
+    // 全カテゴリーのレシピを順番に追加
+    Object.keys(recipes).forEach(category => {
+        recipes[category].forEach((recipe, index) => {
+            dishList.appendChild(createRecipeCard({
+                href: `recipe/only-${category}-${String(index + 1).padStart(2, "0")}.html`,
+                image: recipe.image,
+                title: recipe.title,
+                description: recipe.description
+            }));
+        });
     });
-    document.querySelectorAll(".category-card").forEach(card => {
-        card.classList.toggle(
-            "selected",
-            card.dataset.category === category
-        );
-    });
-    categorySection.hidden = true;
+
     dishSection.hidden = false;
     recipeDetail.hidden = true;
-    backToCategories.hidden = false;
-    dishSection.scrollIntoView({
+}
+
+// レシピ詳細を表示（※カードクリックで別ページに飛ぶ場合は不要ですが残しています）
+function showRecipe(recipe) {
+    document.getElementById("recipe-title").textContent = recipe.title;
+    document.getElementById("recipe-description").textContent = recipe.description;
+
+    const ingredientList = document.getElementById("ingredient-list");
+    const stepList = document.getElementById("step-list");
+    ingredientList.replaceChildren();
+    stepList.replaceChildren();
+
+    recipe.ingredients.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ingredientList.appendChild(li);
+    });
+
+    recipe.steps.forEach(step => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepList.appendChild(li);
+    });
+
+    const recipeImage = document.getElementById("recipe-image");
+    recipeImage.src = recipe.image;
+    recipeImage.alt = recipe.alt || recipe.title;
+
+    dishSection.hidden = true;
+    recipeDetail.hidden = false;
+    recipeDetail.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
 }
- 
-   // レシピ詳細を表示
-   function showRecipe(recipe) {
-       document.getElementById("recipe-title").textContent =
-           recipe.title;
-       document.getElementById("recipe-description").textContent =
-           recipe.description;
-       const ingredientList =
-           document.getElementById("ingredient-list");
-       const stepList =
-           document.getElementById("step-list");
-       ingredientList.replaceChildren();
-       stepList.replaceChildren();
-       recipe.ingredients.forEach(item => {
-           const li = document.createElement("li");
-           li.textContent = item;
-           ingredientList.appendChild(li);
-       });
-       recipe.steps.forEach(step => {
-           const li = document.createElement("li");
-           li.textContent = step;
-           stepList.appendChild(li);
-       });
-       dishSection.hidden = true;
-       recipeDetail.hidden = false;
-       backToCategories.hidden = true;
-       recipeDetail.scrollIntoView({
-           behavior: "smooth",
-           block: "start"
-       });
-       const recipeImage = document.getElementById('recipe-image');
 
-       recipeImage.src = recipe.image;
-       recipeImage.alt = recipe.alt;
-   }
-   // カテゴリーを押したとき
-   document.querySelectorAll(".category-card").forEach(card => {
-       card.addEventListener("click", () => {
-           showDishes(card.dataset.category);
-       });
-   });
-   // 料理一覧に戻る
-   backToDishes.addEventListener("click", () => {
-       recipeDetail.hidden = true;
-       dishSection.hidden = false;
-       backToCategories.hidden = false;
-       dishSection.scrollIntoView({
-           behavior: "smooth",
-           block: "start"
-       });
-   });
-   // カテゴリー一覧に戻る
-   backToCategories.addEventListener("click", () => {
-       dishSection.hidden = true;
-       recipeDetail.hidden = true;
-       categorySection.hidden = false;
-       backToCategories.hidden = true;
-       categorySection.scrollIntoView({
-           behavior: "smooth",
-           block: "start"
-       });
-   });
+// 料理一覧に戻る
+if (backToDishes) {
+    backToDishes.addEventListener("click", () => {
+        recipeDetail.hidden = true;
+        dishSection.hidden = false;
+        dishSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+}
+
+// ページ読み込み時に全レシピを表示
+showAllDishes();
 });
