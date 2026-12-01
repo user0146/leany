@@ -360,7 +360,7 @@ const recipeData = {
  "sakekinoko-deshijyouyu": {
    title: "栄養満点＆ヘルシー！！鮭ときのこだし醤油丼",
    subtitle: "糖質や脂質を控えたいときにおすすめ！！",
-   image: "images/鮭ときのこだし醬油丼.jpg",
+   image: "images/鮭ときのこだし醤油丼.jpg",
    ingredients: [
      { name: "鮭", amount: "一切れ" },
      { name: "えのき", amount: "1/3" },
