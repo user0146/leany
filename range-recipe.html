@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>レンジでレシピ | Leany</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レンジでレシピ | Learny</title>
   <link rel="icon" href="images/キャラデザ（ファビコン用）.png">
-<link rel="stylesheet" href="css/range.css">
-<script src="js/cards.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+<script src="js/diet.js" defer></script>
+<script src="js/script.js" defer></script>
+<script src="js/search.js" defer></script>
 <script src="js/only.js" defer></script>
 <script src="js/range.js" defer></script>
-  <script src="js/diet.js" defer></script>
-  <script src="js/script.js" defer></script>
-  <script src="js/search-all.js" defer></script>
+<script src="js/search-all.js" defer></script>
 <link rel="stylesheet" href="css/auth-status.css">
-  <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/category.css">
 </head>
 
-<body class="range-recipe-page">
+<body>
+
+  
 
   <!-- ヘッダー -->
   <div class="home-screen">
@@ -30,7 +31,6 @@
       <div id="auth-status" class="auth-status" data-auth-url="auth.html"></div>
 
     </header>
-
     <div id="search-results" class="global-search-results"></div>
 
     <!-- ナビゲーション -->
@@ -42,7 +42,7 @@
           </li>
           <li class="nav-item">
           <a href="diagnosis.html">今日のごはん診断</a>
-          </li>
+        </li>
           <li class="nav-item">
             <a href="only-recipe.html">〇〇だけレシピ</a>
           </li>
@@ -53,8 +53,7 @@
             <a href="diet.html">ダイエットレシピ</a>
           </li>
           <li class="nav-item">
-            <a href="材料4つ以内レシピ.html">
-              材料４つ以内レシピ</a>
+            <a href="材料4つ以内レシピ.html">材料４つ以内レシピ</a>
           </li>
           <li class="nav-item active">
             <a href="range-recipe.html" aria-current="page">レンジでレシピ</a>
@@ -63,41 +62,552 @@
       </nav>
     </header>
 
+    <!-- メインコンテンツ -->
+    <main id="menu-top">
 
-<div id="menu-overlay" class="menu-overlay"></div>
-<main class="microwave-main">
-<section class="microwave-intro">
-<h2>レンジだけで簡単クッキング！</h2>
-<p>
+      <!-- レシピ -->
+      <section class="section recipes" id="recipes">
 
-        火を使わずに作れる、簡単レシピを紹介
-</p>
-</section>
-<!-- 料理一覧 -->
-<section id="dish-section">
-<h2 class="section-title">レシピ一覧</h2>
-<div id="dish-list" class="dish-list"></div>
-</section>
-<!-- レシピ詳細 -->
-<section id="recipe-detail" hidden>
-<button id="back-to-dishes" class="back-button">
+        <h2>レンジでレシピ一覧</h2>
 
-        ← レシピ一覧に戻る
-</button>
-<h2 id="recipe-title"></h2>
-<img id="recipe-image" class="recipe-image" alt="">
-<p id="recipe-description"></p>
-<h3>材料</h3>
-<ul id="ingredient-list"></ul>
-<h3>作り方</h3>
-<ol id="step-list"></ol>
-</section>
-</main>
+        <!-- カテゴリーフィルター -->
+        <div class="filters">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+          <button class="filter active" data-filter="all" type="button">
+            すべて
+          </button>
+
+          <button class="filter" data-filter="ごはん" type="button">
+            ごはん
+          </button>
+
+          <button class="filter" data-filter="おかず" type="button">
+            おかず
+          </button>
+
+          <button class="filter" data-filter="麺" type="button">
+            麺
+          </button>
+
+          <button class="filter" data-filter="汁物" type="button">
+            汁物
+          </button>
+
+          <button class="filter" data-filter="パン" type="button">
+            パン
+          </button>
+
+        </div>
+
+        <!-- レシピ一覧 -->
+        <div class="cat-grid">
+
+          <a href="recipe/range-01.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/aburadoba.jpg" alt="レンジ油うどん" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ油うどん</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">冷凍うどん・しょうゆ・ごま油・鶏がらスープの素 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-02.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/niku-udon.jpeg" alt="レンジ肉うどん" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ肉うどん</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">冷凍うどん・豚小間切れ肉・めんつゆ・水 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-03.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/kamatama.jpg" alt="レンジ釜玉うどん" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ釜玉うどん</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">冷凍うどん・卵・めんつゆ・かつお節 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-04.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/yakiudon.jpg" alt="レンジ焼きうどん" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ焼きうどん</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">冷凍うどん・豚小間切れ肉・カット野菜・しょうゆ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-05.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/mentaipasuta.jpg" alt="レンジ明太子パスタ" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ明太子パスタ</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">パスタ・水・明太子・バター ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-06.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/siokonbu-pasuta.jpg" alt="レンジ塩昆布パスタ" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ塩昆布パスタ</h3>
+              <p class="cat-card-meta meta">食材4つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">パスタ・塩昆布・バター・水</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-07.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/tuna-pasuta.jpg" alt="レンジツナパスタ" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジツナパスタ</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">パスタ・水・ツナ缶・めんつゆ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-08.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/napo.jpeg" alt="レンジナポリタン" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジナポリタン</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">パスタ・ウインナー・玉ねぎ・ケチャップ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-09.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/karubo.jpg" alt="レンジカルボナーラ" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジカルボナーラ</h3>
+              <p class="cat-card-meta meta">食材7つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">パスタ・ベーコン・水・牛乳 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-10.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/ma-bo.jpg" alt="レンジ麻婆丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ麻婆丼</h3>
+              <p class="cat-card-meta meta">食材8つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・絹ごし豆腐・豚ひき肉・焼肉のたれ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-11.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/buta-don.jpg" alt="レンジ豚丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ豚丼</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・しょうゆ・みりん・砂糖 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-12.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/oyakodon.jpg" alt="レンジ親子丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ親子丼</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・鶏モモ肉・玉ねぎ・卵 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-13.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/butakimuti.jpg" alt="レンジ豚キムチ丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ豚キムチ丼</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・しょうゆ・豚小間切れ肉・キムチ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-14.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/gyudon.jpg" alt="レンジ牛丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ牛丼</h3>
+              <p class="cat-card-meta meta">食材7つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・牛小間切れ肉・玉ねぎ・しょうゆ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-15.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/soborodon.jpg" alt="レンジそぼろ丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジそぼろ丼</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・豚ひき肉・しょうゆ・砂糖 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-16.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/nikujyaga.jpeg" alt="レンジ肉じゃが" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ肉じゃが</h3>
+              <p class="cat-card-meta meta">食材8つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">豚こま切れ肉・じゃがいも・玉ねぎ・にんじん ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-17.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/butamoyashi.jpg" alt="レンジ豚もやし" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ豚もやし</h3>
+              <p class="cat-card-meta meta">食材3つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">豚小間切れ肉・もやし・ポン酢</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-18.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/butasyabu.jpg" alt="レンジ豚しゃぶ" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ豚しゃぶ</h3>
+              <p class="cat-card-meta meta">食材3つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">豚薄切り肉・もやし・ポン酢</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-19.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/tensinhan.jpg" alt="レンジ天津飯" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ天津飯</h3>
+              <p class="cat-card-meta meta">食材9つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・卵・カニカマ・水 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-20.html" class="cat-card recipe-link" data-category="汁物">
+            <div class="cat-card-img">
+              <img src="images/chaina-soup.jpeg" alt="レンジ中華スープ" loading="lazy">
+              <span class="cat-badge category">汁物</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ中華スープ</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">水・鶏がらスープ・卵・わかめ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-21.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/chawanmusi.jpg" alt="レンジ茶碗蒸し" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ茶碗蒸し</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">卵・水・めんつゆ・鶏肉 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-22.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/musidori.jpg" alt="レンジ蒸し鶏" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ蒸し鶏</h3>
+              <p class="cat-card-meta meta">食材4つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">鶏むね肉・酒・塩・コショウ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-23.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/yakisoba.jpg" alt="レンジ焼きそば" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ焼きそば</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">焼きそば麵・豚小間切れ肉・カット野菜・焼きそばソース ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-24.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/yodaresori.jpg" alt="レンジよだれ鶏" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジよだれ鶏</h3>
+              <p class="cat-card-meta meta">食材7つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">鶏むね肉・酒・しょうゆ・酢 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-25.html" class="cat-card recipe-link" data-category="汁物">
+            <div class="cat-card-img">
+              <img src="images/misosiru.jpg" alt="レンジ味噌汁" loading="lazy">
+              <span class="cat-badge category">汁物</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジ味噌汁</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">水・味噌・だしの素・豆腐 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-26.html" class="cat-card recipe-link" data-category="汁物">
+            <div class="cat-card-img">
+              <img src="images/potofu2.jpg" alt="レンジポトフ" loading="lazy">
+              <span class="cat-badge category">汁物</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジポトフ</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ウインナー・じゃがいも・にんじん・キャベツ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-27.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/bibinba.jpg" alt="レンジビビンバ" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジビビンバ</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・豚ひき肉・もやし・ほうれん草 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-28.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/hayasi.jpeg" alt="レンジハヤシライス" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジハヤシライス</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・牛小間切れ肉・玉ねぎ・ハヤシライスのルウ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-29.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/chahan.jpg" alt="レンジチャーハン" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジチャーハン</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・卵・ハム・鶏がらスープの素 ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-30.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/omuretu.jpeg" alt="レンジオムレツ" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジオムレツ</h3>
+              <p class="cat-card-meta meta">食材3つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">卵・チーズ・塩</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-31.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/zosui.jpg" alt="レンジたまご雑炊" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジたまご雑炊</h3>
+              <p class="cat-card-meta meta">食材5つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・卵・水・めんつゆ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-32.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/dasitamago.jpg" alt="レンジだし卵" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジだし卵</h3>
+              <p class="cat-card-meta meta">食材3つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">卵・めんつゆ・水</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-33.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/takoraisu.jpg" alt="レンジタコライス" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジタコライス</h3>
+              <p class="cat-card-meta meta">食材8つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・合いびき肉・レタス・トマト ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-34.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/sukuranburuegu.jpg" alt="レンジスクランブルエッグ" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジスクランブルエッグ</h3>
+              <p class="cat-card-meta meta">食材4つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">卵・牛乳・塩・コショウ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-35.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/jyagabata.jpg" alt="レンジじゃがバター" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジじゃがバター</h3>
+              <p class="cat-card-meta meta">食材3つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">じゃがいも・バター・塩</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-36.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/butakyabe2.jpg" alt="レンジキャベ豚" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジキャベ豚</h3>
+              <p class="cat-card-meta meta">食材3つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">豚小間切れ肉・キャベツ・ポン酢</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-37.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/kare-.jpeg" alt="レンジカレー" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジカレー</h3>
+              <p class="cat-card-meta meta">食材7つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・豚小間切れ肉・じゃがいも・にんじん ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/range-38.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/omu.jpg" alt="レンジオムライス" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">レンジオムライス</h3>
+              <p class="cat-card-meta meta">食材6つ・レンジのみ</p>
+              <p class="cat-card-desc ingredients">ご飯・卵・ウインナー・ケチャップ ほか</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+        </div>
+
+        <p id="cat-empty" class="cat-empty" hidden>このカテゴリーのレシピは、まだありません。</p>
+
+      </section>
+
+    </main>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-client.js"></script>
 <script src="js/auth-status.js"></script>
 
 </body>
 </html>
- 
