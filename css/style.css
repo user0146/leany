@@ -1244,8 +1244,9 @@ margin-top: 10px;
   }
 
   .hero-photo {
-    width: 450px;
-    height: 300px;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
   }
 }
 
