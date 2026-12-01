@@ -563,6 +563,77 @@ document.addEventListener("DOMContentLoaded", () => {
     if (recommendSection) recommendSection.style.display = "block";
   }
 
+   // レシピごとのカテゴリー
+    const recipeCategories = {
+      "tofu-cheese": "粉物",
+      "tonyu-enoki": "おかず",
+      "tyoukatu-doria": "ごはん",
+      "oatmeal": "汁物",
+      "kimuchi-rice": "ごはん",
+      "enoki-cheese": "おかず",
+      "shyoga-soup": "汁物",
+      "kim-tonpei": "おかず",
+      "tamachiki-salada": "おかず",
+      "moya-kimuchinatto": "おかず",
+      "rose-harusame": "麺",
+      "natto-soborodon": "ごはん",
+      "hikiniku-bibinva": "ごはん",
+      "tomatocheese-rezotto": "ごはん",
+      "sweet-potatocake": "デザート",
+      "kinako-chocomochi": "デザート",
+      "yamaimotororo-teppan": "粉物",
+      "sakekinoko-deshijyouyu": "ごはん",
+      "cream-rezooto": "ごはん",
+      "tonyutantan-soup": "汁物",
+      "to-fu-steak": "おかず",
+      "nikumiso-salada": "おかず",
+      "natsukyabe-salada": "おかず"
+    };
+
+    Object.keys(recipeData).forEach(key => {
+      const data = recipeData[key];
+      const card = createRecipeCard({
+        href: `recipe/${key}.html`,
+        image: data.image,
+        title: data.title,
+        description: data.subtitle || ""
+      });
+
+      // フィルターで使うカテゴリーをカードに保存
+      card.dataset.category = recipeCategories[key] || "おかず";
+      gridEl.appendChild(card);
+    });
+
+    container.appendChild(gridEl);
+
+    // カテゴリーボタンの切り替え
+    const filterButtons = document.querySelectorAll(".filters .filter");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const selectedCategory = button.dataset.filter;
+
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        gridEl.querySelectorAll(".cat-card").forEach(card => {
+          const showCard =
+            selectedCategory === "all" ||
+            card.dataset.category === selectedCategory;
+
+          card.style.display = showCard ? "" : "none";
+        });
+      });
+    });
+
+    // 一覧画面ではコツを表示する
+
+    if (dietTipsSection) dietTipsSection.style.display = "block";
+
+    if (recommendSection) recommendSection.style.display = "block";
+
+  
+
   // 2. 個別レシピ詳細の表示
 
   function renderRecipeDetail(key) {
