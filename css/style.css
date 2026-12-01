@@ -1555,7 +1555,11 @@ margin-top: 10px;
 
 /* レスポンシブ対応 */
 @media (max-width: 600px) {
- .recipe-grid, .-recipes-grid, .diet-tips-grid, .recommend-grid, .tips-list {
-   grid-template-columns: 1fr;
- }
+  .cat-grid, .recipe-grid, .latest-recipes-grid, .diet-tips-grid, .recommend-grid, .tips-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-grid {
+    padding: 0 12px;
+  }
 }
