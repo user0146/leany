@@ -340,7 +340,7 @@ const recipes = window.rangeRecipes=[
   {
     id: 18,
     title: "レンジ豚しゃぶ",
-    image: "images/butasyabu.jpg",
+    image: "images/butasyabu.png",
     description: "レンジで簡単に作れる、豚しゃぶです。",
     ingredients: [
       "豚薄切り肉:１００ｇ",
