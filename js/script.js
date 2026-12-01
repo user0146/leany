@@ -148,6 +148,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       });
 
+      // 該当するレシピが1件もないときは、案内の文を出す
+      const emptyNote = document.getElementById('cat-empty');
+      if (emptyNote) {
+        emptyNote.hidden = Array.from(recipeLinks).some(link => !link.hidden);
+      }
+
     });
   });
 

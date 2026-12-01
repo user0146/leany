@@ -1,4 +1,4 @@
-const recipes = window.rangeRecipes=[
+window.rangeRecipes =[
   {
     id: 1,
     title: "レンジ油うどん",
@@ -749,71 +749,4 @@ const recipes = window.rangeRecipes=[
   }
 ];
 
-const dishSection = document.getElementById("dish-section");
-const dishList = document.getElementById("dish-list");
-const recipeDetail = document.getElementById("recipe-detail");
-function showDishes() {
-  dishList.innerHTML = "";
-  dishList.className = "cat-grid";
-  recipes.forEach((recipe) => {
-    dishList.appendChild(createRecipeCard({
-      href: `recipe/range-${String(recipe.id).padStart(2, "0")}.html`,
-      image: recipe.image,
-      title: recipe.title,
-      description: recipe.description
-    }));
-  });
-}
-
-function showRecipe(recipe) {
-  dishSection.hidden = true;
-  recipeDetail.hidden = false;
-  document.getElementById("recipe-title").textContent =
-    recipe.title;
-  const image = document.getElementById("recipe-image");
-  image.src = recipe.image;
-  image.alt = recipe.title;
-  document.getElementById("recipe-description").textContent =
-    recipe.description;
-  const ingredientList = document.getElementById("ingredient-list");
-  ingredientList.innerHTML = "";
-  recipe.ingredients.forEach((ingredient) => {
-    const li = document.createElement("li");
-    li.textContent = ingredient;
-    ingredientList.appendChild(li);
-  });
-
-  const stepList = document.getElementById("step-list");
-  stepList.innerHTML = "";
-  recipe.steps.forEach((step) => {
-    const li = document.createElement("li");
-    li.textContent = step;
-    stepList.appendChild(li);
-  });
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-document.getElementById("back-to-dishes").addEventListener("click", () => {
-  recipeDetail.hidden = true;
-  dishSection.hidden = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-// メニューバー
-const hamburger = document.getElementById("hamburger-btn");
-const menu = document.getElementById("slide-menu");
-const overlay = document.getElementById("menu-overlay");
-if (hamburger && menu && overlay) {
-  hamburger.addEventListener("click", () => {
-    menu.classList.toggle("open");
-    overlay.classList.toggle("show");
-  });
-
-  overlay.addEventListener("click", () => {
-    menu.classList.remove("open");
-    overlay.classList.remove("show");
-  });
-
-}
-showDishes();
- 
+// ※ 一覧の表示は range-recipe.html（HTML）に移しました。このファイルはレシピのデータだけを持ちます。

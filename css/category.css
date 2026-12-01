@@ -102,3 +102,13 @@
   font-size: 0.8rem;
   font-weight: 700;
 }
+
+/* 絞り込みで、該当するレシピが1件もないときの案内 */
+.cat-empty {
+  margin: 8px auto 40px;
+  text-align: center;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.cat-empty[hidden] { display: none; }
