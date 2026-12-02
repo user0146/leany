@@ -130,3 +130,7 @@ document.getElementById("logout-button").addEventListener("click", async () => {
 db.auth.onAuthStateChange((event, session) => {
   showState(session);
 });
+
+document.getElementById("go-home-button").addEventListener("click", () => {
+  sessionStorage.setItem("snowWelocomeLoading","true");
+})
