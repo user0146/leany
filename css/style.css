@@ -1177,11 +1177,17 @@ margin-top: 10px;
  gap: 20px;
  width: 100%;
 }
+.latest-recipes-grid > a {
+ display: flex;
+ flex-direction: column;
+ height: 100%;
+}
 .latest-recipes-grid .recipe-card {
  display: flex;
  flex-direction: column;
  min-width: 0;
- height: 100%;
+ flex-grow: 1; /* 親の<a>タグいっぱいに広げる */
+ background-color: #fff; /* カード全体の背景色を白に統一 */
 }
 .latest-recipes-grid .recipe-card-img {
  position: relative;
@@ -1201,6 +1207,9 @@ margin-top: 10px;
 .latest-recipes-grid .recipe-card-body {
  padding: 12px;
  background-color: #fff;
+ display: flex;
+ flex-direction: column;
+ flex-grow: 1;
 }
 .recipe-badge {
  position: absolute;
