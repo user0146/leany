@@ -189,17 +189,7 @@
 
 .result h2 {
   color: #713B49;
-  margin: 15px 0;
-}
-
-.result-type {
-  display: inline-block;
-  background-color: #a8e6e6cf;
-  color: #315B48;
-  padding: 10px 25px;
-  border-radius: 30px;
-  font-weight: bold;
-  margin-bottom: 25px;
+  margin: 15px 0 30px;
 }
 
 /* =========================
