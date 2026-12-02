@@ -1,0 +1,270 @@
+/* vegetable.html 専用CSS　*/
+.vegetable-page {
+  --veg-green: #294b2b;
+  --veg-sage: #a9bd8a;
+  --veg-cream: #fbfaf4;
+  --veg-line: #d8dfca;
+  background: var(--veg-cream);
+  color: var(--veg-green);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+}
+
+/* このページだけのヘッダー */
+.vegetable-page .veg-site-header {
+  position: relative;
+  z-index: 150;
+  background: rgba(255,255,250,.97);
+  border-bottom: 1px solid #e8e8df;
+}
+.vegetable-page .veg-header-inner {
+  max-width: 1240px;
+  min-height: 68px;
+  margin: 0 auto;
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.vegetable-page .veg-brand {
+  color: var(--veg-green);
+  font: 500 30px/1 Georgia, serif;
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.vegetable-page .veg-nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vegetable-page .veg-nav-list a {
+  color: #344334;
+  font: 500 13px/1.6 "Yu Gothic", "Meiryo", sans-serif;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.vegetable-page .veg-nav-list a:hover,
+.vegetable-page .veg-nav-list a[aria-current="page"] { color: #78934f; }
+.vegetable-page .veg-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.vegetable-page .veg-header-tools .search-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.vegetable-page .veg-header-tools #search-input {
+  width: 130px;
+  padding: 7px 10px;
+  border: 1px solid #dce2d3;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 12px;
+}
+.vegetable-page .veg-header-tools #search-btn {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+.vegetable-page .veg-header-tools .auth-status-link {
+  color: var(--veg-green);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* メインビジュアル */
+.vegetable-page .menu-hero {
+  position: relative;
+  min-height: 380px;
+  height: clamp(320px, 38vw, 440px);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  background: #eef1df url("../images/vegetable-hero.png") center / cover no-repeat;
+}
+.vegetable-page .menu-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(250,250,240,.20) 0%, rgba(250,250,240,.08) 42%, transparent 66%);
+}
+.vegetable-page .menu-hero h1 {
+  position: relative;
+  z-index: 1;
+  width: min(48%, 570px);
+  margin: 0 0 16px max(7%, calc((100% - 1160px)/2));
+  color: #244426;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-size: clamp(36px, 4.8vw, 60px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .04em;
+}
+.vegetable-page .menu-hero .tagline { display: none; }
+.vegetable-page .menu-hero .hero-photo { display: none; }
+.vegetable-page .menu-hero .hero-note {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 0 0 max(7%, calc((100% - 1160px)/2));
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #344334;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 2;
+}
+.vegetable-page .menu-hero .leaf { display: none; }
+
+/* 共通ポイント：既存のガイドには触れず、このセクションだけ調整 */
+.vegetable-page .common-section {
+  margin: 0;
+  padding: 38px max(5%, calc((100% - 1160px)/2)) 34px;
+  border-radius: 0;
+  background: #fffefa;
+  gap: 24px;
+}
+.vegetable-page .common-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+.vegetable-page .common-heading::before,
+.vegetable-page .common-heading::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 250px;
+  background: #a9b79b;
+}
+.vegetable-page .common-light { display: none; }
+.vegetable-page .common-heading h2 {
+  margin: 0;
+  color: var(--veg-green);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .06em;
+  text-align: center;
+  white-space: nowrap;
+}
+.vegetable-page .common-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 4vw, 54px);
+}
+.vegetable-page .common-circle {
+  width: 100%;
+  max-width: 190px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  overflow: visible;
+}
+.vegetable-page .common-circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 12px rgba(43, 66, 34, .08);
+}
+.vegetable-page .common-circle p {
+  margin-top: 12px;
+  color: #283b28;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 850px) {
+  .vegetable-page .veg-header-inner { flex-wrap: wrap; justify-content: center; padding: 14px 18px; }
+  .vegetable-page .veg-brand { margin-right: auto; }
+  .vegetable-page .veg-nav-list { order: 3; width: 100%; gap: 8px 16px; }
+  .vegetable-page .menu-hero { height: 350px; min-height: 0; background-position: 56% center; }
+  .vegetable-page .menu-hero h1 { width: 52%; font-size: clamp(30px, 5vw, 44px); }
+  .vegetable-page .menu-hero .hero-note { font-size: 14px; }
+  .vegetable-page .common-grid { gap: 16px; }
+}
+@media (max-width: 560px) {
+  .vegetable-page .veg-header-inner { gap: 12px; }
+  .vegetable-page .veg-brand { font-size: 26px; }
+  .vegetable-page .veg-nav-list { justify-content: flex-start; }
+  .vegetable-page .veg-nav-list a { font-size: 11px; }
+  .vegetable-page .veg-header-tools #search-input { width: 105px; }
+  .vegetable-page .menu-hero { height: 330px; background-position: 59% center; }
+  .vegetable-page .menu-hero::before { background: linear-gradient(90deg, rgba(250,250,240,.78), rgba(250,250,240,.42) 54%, rgba(250,250,240,.02)); }
+  .vegetable-page .menu-hero h1 { width: 78%; margin-left: 7%; font-size: 34px; }
+  .vegetable-page .menu-hero .hero-note { margin-left: 7%; font-size: 13px; }
+  .vegetable-page .common-section { padding: 30px 18px; }
+  .vegetable-page .common-heading { gap: 10px; }
+  .vegetable-page .common-heading h2 { font-size: 19px; white-space: normal; }
+  .vegetable-page .common-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+  .vegetable-page .common-circle { max-width: 145px; }
+  .vegetable-page .common-circle p { font-size: 13px; }
+}
+
+/* =================================
+   ヘッダー検索・ログイン部分
+================================= */
+
+.veg-header-tools .search-box {
+    background: #fffefa;
+    border: 1px solid #d8dfca;
+    border-radius: 30px;
+    padding: 5px 10px;
+    box-shadow: none;
+}
+
+.veg-header-tools #search-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #304b32;
+}
+
+.veg-header-tools #search-btn {
+    background: transparent;
+    border: none;
+    color: #496747;
+    cursor: pointer;
+}
+
+.veg-header-tools #auth-status a {
+    background: transparent;
+    border: 1px solid #a9b99a;
+    border-radius: 30px;
+    color: #496747;
+    padding: 9px 20px;
+    text-decoration: none;
+    box-shadow: none;
+    transition: background 0.2s ease;
+}
+
+.veg-header-tools #auth-status a:hover {
+    background: #edf1e7;
+}

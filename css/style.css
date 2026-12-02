@@ -1565,3 +1565,97 @@ margin-top: 10px;
     padding: 0 12px;
   }
 }
+
+/* =================================
+   全ページ共通ヘッダー
+================================= */
+
+.veg-site-header {
+    width: 100%;
+    background: #fffefa;
+    border-bottom: 1px solid #e8e7dc;
+}
+
+.veg-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "brand tools"
+        "nav nav";
+    align-items: center;
+    gap: 12px 24px;
+    padding: 14px 32px;
+}
+
+.veg-brand {
+    grid-area: brand;
+    justify-self: start;
+    white-space: nowrap;
+}
+
+.veg-header-tools {
+    grid-area: tools;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    min-width: 0;
+}
+
+.veg-header-inner nav {
+    grid-area: nav;
+    width: 100%;
+}
+
+.veg-nav-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 検索欄 */
+.veg-header-tools .search-box {
+    width: 250px;
+    max-width: 100%;
+    flex-shrink: 1;
+}
+
+/* ログイン */
+.veg-header-tools #auth-status {
+    flex-shrink: 0;
+}
+
+/* 画面が狭い場合 */
+@media (max-width: 600px) {
+    .veg-header-inner {
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .veg-header-tools .search-box {
+        width: 160px;
+    }
+
+    .veg-nav-list {
+        gap: 8px 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .veg-header-inner {
+        padding: 10px;
+    }
+
+    .veg-header-tools .search-box {
+        width: 125px;
+    }
+
+    .veg-header-tools .search-box input {
+        min-width: 0;
+    }
+}
