@@ -122,10 +122,9 @@ function findBestUrl(recipeName, list) {
 const form = document.getElementById("diagnosisForm");
 const result = document.getElementById("result");
 const recipeList = document.getElementById("recipeList");
-const resultType = document.getElementById("resultType");
 const retryBtn = document.getElementById("retryBtn");
 
-if (form && result && recipeList && resultType && retryBtn) {
+if (form && result && recipeList && retryBtn) {
 
   // ページ読み込み時にURLを先読み
   getRecipeUrlMap();
@@ -164,7 +163,6 @@ if (form && result && recipeList && resultType && retryBtn) {
 
     const urlList = await getRecipeUrlMap();
 
-    resultType.textContent = "診断タイプ：" + type;
     recipeList.innerHTML = "";
 
     recipes[type].forEach((recipeName, index) => {
