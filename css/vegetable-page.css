@@ -65,7 +65,6 @@
 .vegetable-page .veg-header-tools #search-input {
   width: 130px;
   padding: 7px 10px;
-  border: 1px solid #dce2d3;
   border-radius: 20px;
   background: #fff;
   font-size: 12px;
@@ -201,32 +200,154 @@
   white-space: nowrap;
 }
 
+
+/* =================================
+   ヘッダー・レスポンシブ調整
+================================= */
+
 @media (max-width: 850px) {
-  .vegetable-page .veg-header-inner { flex-wrap: wrap; justify-content: center; padding: 14px 18px; }
-  .vegetable-page .veg-brand { margin-right: auto; }
-  .vegetable-page .veg-nav-list { order: 3; width: 100%; gap: 8px 16px; }
-  .vegetable-page .menu-hero { height: 350px; min-height: 0; background-position: 56% center; }
-  .vegetable-page .menu-hero h1 { width: 52%; font-size: clamp(30px, 5vw, 44px); }
-  .vegetable-page .menu-hero .hero-note { font-size: 14px; }
-  .vegetable-page .common-grid { gap: 16px; }
+
+  .vegetable-page .veg-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand tools"
+      "nav nav";
+    align-items: center;
+    gap: 14px 12px;
+    padding: 12px 18px;
+  }
+
+  .vegetable-page .veg-brand {
+    grid-area: brand;
+    margin: 0;
+    justify-self: start;
+  }
+
+  .vegetable-page .veg-header-tools {
+    grid-area: tools;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .vegetable-page .veg-header-inner nav {
+    grid-area: nav;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .vegetable-page .veg-nav-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px 16px;
+  }
+
+  .vegetable-page .menu-hero {
+    height: 350px;
+    min-height: 0;
+    background-position: 56% center;
+  }
+
+  .vegetable-page .menu-hero h1 {
+    width: 52%;
+    font-size: clamp(30px, 5vw, 44px);
+  }
+
+  .vegetable-page .menu-hero .hero-note {
+    font-size: 14px;
+  }
+
+  .vegetable-page .common-grid {
+    gap: 16px;
+  }
 }
+
+/* スマートフォン */
 @media (max-width: 560px) {
-  .vegetable-page .veg-header-inner { gap: 12px; }
-  .vegetable-page .veg-brand { font-size: 26px; }
-  .vegetable-page .veg-nav-list { justify-content: flex-start; }
-  .vegetable-page .veg-nav-list a { font-size: 11px; }
-  .vegetable-page .veg-header-tools #search-input { width: 105px; }
-  .vegetable-page .menu-hero { height: 330px; background-position: 59% center; }
-  .vegetable-page .menu-hero::before { background: linear-gradient(90deg, rgba(250,250,240,.78), rgba(250,250,240,.42) 54%, rgba(250,250,240,.02)); }
-  .vegetable-page .menu-hero h1 { width: 78%; margin-left: 7%; font-size: 34px; }
-  .vegetable-page .menu-hero .hero-note { margin-left: 7%; font-size: 13px; }
-  .vegetable-page .common-section { padding: 30px 18px; }
-  .vegetable-page .common-heading { gap: 10px; }
-  .vegetable-page .common-heading h2 { font-size: 19px; white-space: normal; }
-  .vegetable-page .common-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
-  .vegetable-page .common-circle { max-width: 145px; }
-  .vegetable-page .common-circle p { font-size: 13px; }
+
+  .vegetable-page .veg-header-inner {
+    gap: 12px 8px;
+    padding: 10px 12px;
+  }
+
+  .vegetable-page .veg-brand {
+    font-size: 26px;
+  }
+
+  .vegetable-page .veg-header-tools {
+    gap: 6px;
+  }
+
+  .vegetable-page .veg-header-tools #search-input {
+    width: 105px;
+  }
+
+  .vegetable-page .veg-nav-list {
+    justify-content: flex-start;
+  }
+
+  .vegetable-page .veg-nav-list a {
+    font-size: 11px;
+  }
+
+  .vegetable-page .menu-hero {
+    height: 330px;
+    background-position: 59% center;
+  }
+
+  .vegetable-page .menu-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(250,250,240,.78),
+      rgba(250,250,240,.42) 54%,
+      rgba(250,250,240,.02)
+    );
+  }
+
+  .vegetable-page .menu-hero h1 {
+    width: 78%;
+    margin-left: 7%;
+    font-size: 34px;
+  }
+
+  .vegetable-page .menu-hero .hero-note {
+    margin-left: 7%;
+    font-size: 13px;
+  }
+
+  .vegetable-page .common-section {
+    padding: 30px 18px;
+  }
+
+  .vegetable-page .common-heading {
+    gap: 10px;
+  }
+
+  .vegetable-page .common-heading h2 {
+    font-size: 19px;
+    white-space: normal;
+  }
+
+  .vegetable-page .common-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 18px;
+  }
+
+  .vegetable-page .common-circle {
+    max-width: 145px;
+  }
+
+  .vegetable-page .common-circle p {
+    font-size: 13px;
+  }
 }
+
 
 /* =================================
    ヘッダー検索・ログイン部分
