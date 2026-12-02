@@ -51,6 +51,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return match ? match[1] : '';
     }
 
+    /*写真*/
+    function resolveAssetPath(rawPath) {
+    if (!rawPath) return '';
+    if (/^(https?:\/\/|data:)/i.test(rawPath)) {
+        return rawPath;
+    }
+    // 先頭の "../" や "./" や "/" をすべて取り除いて "images/..." の形に揃える
+    const cleanPath = rawPath.replace(/^(\.\.\/|\.\/|\/)+/, '');
+    
+    // 日本語ファイル名（肉味噌サラダ.jpg など）でも確実に読み込めるように encodeURI をかける
+    return encodeURI(`${basePath}${cleanPath}`);
+    }
+
+
 
     // JavaScriptファイルからレシピを抽出
     function extractRecipesFromJS(codeText, sourceInfo) {
@@ -71,16 +85,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 startIndex
             );
 
+            const endBraceIndex = codeText.indexOf('}', startIndex);
             const afterChunk = codeText.slice(
                 startIndex,
-                startIndex + 1500
+                endBraceIndex !== -1 ? endBraceIndex : startIndex + 1500
             );
-
             const chunk = beforeChunk + afterChunk;
 
             const image = getMatchGroup(
                 afterChunk,
-                /image\s*:\s*["'`]([^"'`]+)["'`]/
+                /\bimage\s*:\s*["'`]([^"'`]+)["'`]/
             );
 
             const description = getMatchGroup(
@@ -145,9 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     description: description,
 
-                    image: image
-                        ? `${basePath}${image}`
-                        : '',
+                    image: resolveAssetPath(image),
 
                     searchBlob:
                         `${title} ${description} ${ingredientsText}`.toLowerCase(),
@@ -293,15 +305,23 @@ document.addEventListener('DOMContentLoaded', () => {
             typeof recipeData !== 'undefined';
 
 
+
         // ダイエットレシピのデータを取得
         if (hasLoadedDietData) {
 
             Object.keys(recipeData).forEach(id => {
 
                 const r = recipeData[id];
+                // title がないデータ（ダミーなど）は除外する
+                if (!r || !r.title) return;
 
                 const ingNames = r.ingredients
                     ? r.ingredients.map(i => i.name || i).join(' ')
+                    : '';
+
+                // r.image の先頭の "../" や "./" を消して "images/〇〇.jpg" に整える
+                const cleanImg = r.image
+                    ? r.image.replace(/^(\.\.\/|\.\/|\/)+/, '')
                     : '';
 
                 all.push({
@@ -310,8 +330,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     description: r.subtitle || '',
 
-                    image: r.image
-                        ? `${basePath}${r.image}`
+                    image: cleanImg
+                        ? `${basePath}${cleanImg}`
                         : '',
 
                     searchBlob:
