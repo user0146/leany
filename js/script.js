@@ -14,6 +14,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const loadingTextElem = document.getElementById('loading-text');
 
   if (loadingScreen && homeScreen && loadingTextElem) {
+    const isFromAuth = sessionStorage.getItem('snowWelocomeLoading') === 'true';
+
+    if(isFromAuth){
+      sessionStorage.removeItem('snowWelocomeLoading');
+
     const message = '読み込み中...';
     const speed = 100; // 1文字あたりの速さ（ミリ秒）
     let charIndex = 0;
@@ -41,6 +46,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     typeWriter();
+    }else{
+      loadingScreen.classList.add('hidden');
+      homeScreen.classList.remove('hidden');
+    }
   }
 
 

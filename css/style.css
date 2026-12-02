@@ -173,69 +173,51 @@ img {
   border-radius: 2px 2px 0 0;
 }
 
+  /* 検索ボックス*/
 .search-box {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  background-color: #fff7d2;
+}
+
+/* 検索バーの入力欄*/
+#search-input {
+  width: 240px;
+  padding: 8px 38px 8px 14px; /* 文字が🔍に重ならないように */
+  border: 1px solid #ccc;
   border-radius: 20px;
-  padding: 4px 4px 4px 15px;
-  width: 200px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.search-box input {
-  border: none;
-  background: transparent;
   outline: none;
-  font-size: 0.85rem;
-  width: 100%;
-  color: #444;
+  font-size: 0.9rem;
+  box-sizing: border-box;
 }
 
-.search-btn {
-  background-color: #a8e6cf;
+#search-input:focus {
+  border-color: #88c9b3;
+}
+
+/* 🔍ボタン */
+#search-btn {
+  position: absolute;
+  right: 6px; 
+  background: transparent;
   border: none;
-  border-radius: 50px;
+  padding: 0;
   width: 28px;
   height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 0.75rem;
   color: #2d5a43;
-  flex-shrink: 0;
+  border-radius: 50%;
   transition: background-color 0.2s;
 }
 
-.search-btn:hover {
-  color: #88c9b3;
+#search-btn:hover {
+  background-color: #e8f5f0;
 }
 
-/* 検索機能 */
-.global-search {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 5px;
-  padding: 12px 5%;
-}
-
-.global-search input {
-  width: 220px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 20px;
-}
-
-.global-search button {
-  border: none;
-  background: #83bfa5;
-  padding: 10px 15px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
+/* 検索結果エリア */
 .global-search-results {
   max-width: 900px;
   margin: 0 auto;
