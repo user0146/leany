@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const HTML_SOURCES = [
-        { file: '材料4つ以内レシピ.html', categoryLabel: '材料4つ以内' },
+        { file: 'four-ingredients.html', categoryLabel: '材料4つ以内' },
         { file: 'range-recipe.html', categoryLabel: 'レンジでレシピ' }
     ];
 

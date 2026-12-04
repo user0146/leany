@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leany</title>
+  <title>Home | Leany</title>
   <link rel="icon" href="images/キャラデザ（ファビコン用）.png">
-    <script src="js/diet.js" defer></script>
-
-
-
-
-
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/auth-status.css">
+  <link rel="stylesheet" href="css/vegetable-page.css">
   <script src="js/script.js" defer></script>
   <script src="js/search-all.js" defer></script>
+  <script src="js/diet.js" defer></script>
 </head>
 
-<body>
+<!--<body>-->
 
-  <!-- ローディング画面 -->
-  <div id="loading-screen" class="loading-screen">
+<!--- ローディング画面 -->
+ <!--- <div id="loading-screen" class="loading-screen">
     <div class="loading-content">
       <div class="lion-avatar-wrapper">
         <img src="images/キャラデザ（ファビコン用）.png" alt="Leanyのライオン">
@@ -32,32 +28,30 @@
       </div>
     </div>
   </div>
+-->
 
   <!-- ホーム画面 -->
-  <div id="home-screen" class="home-screen hidden">
-
-  
+<body class="vegetable-page">
+  <div id="home-screen">
   <!-- 共通ヘッダー -->
-  <header class="veg-site-header">
-    <div class="veg-header-inner">
+  <header class="site-header">
+    <div class="header-inner">
 
-      <a href="index.html" class="veg-brand">Leany</a>
+      <a href="index.html" class="brand">Leany</a>
 
-      <nav aria-label="メインナビゲーション">
-        <ul class="veg-nav-list">
-          <li>
-            <a href="index.html" aria-current="page">Home</a>
-          </li>
+       <nav aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="diagnosis.html">今日のごはん診断</a></li>
           <li><a href="only-recipe.html">〇〇だけレシピ</a></li>
           <li><a href="vegetable.html">野菜の見分け方</a></li>
           <li><a href="diet.html">ダイエットレシピ</a></li>
-          <li><a href="材料4つ以内レシピ.html">材料４つ以内レシピ</a></li>
+          <li><a href="four-ingredients.html">材料４つ以内レシピ</a></li>
           <li><a href="range-recipe.html">レンジでレシピ</a></li>
         </ul>
       </nav>
 
-      <div class="veg-header-tools">
+      <div class="header-tools">
         <div class="search-box">
           <input type="text" id="search-input" placeholder="Search">
           <button type="button" id="search-btn" aria-label="検索">
@@ -93,6 +87,7 @@
 
     <!-- おすすめレシピスライダー -->
     <section class="featured-section" aria-label="おすすめレシピ">
+   
       <div class="carousel-containar">
         <div class="slider-wrapper" id="slider-wrapper">
 
@@ -106,7 +101,7 @@
               <p class="slide-sub">材料4つ以内レシピ</p>
               <h2>卵そぼろ丼</h2>
               <p class="slide-desc">お弁当の定番メニュー</p>
-              <a href="材料4つ以内レシピ.html" class="view-btn">材料4つ以内レシピはこちら</a>
+              <a href="four-ingredients.html" class="view-btn">材料4つ以内レシピはこちら</a>
             </div>
           </article>
 
@@ -280,5 +275,6 @@
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-client.js"></script>
 <script src="js/auth-status.js"></script>
+</body>
 </body>
 </html>

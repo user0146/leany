@@ -39,7 +39,7 @@ async function getRecipeUrlMap() {
   ];
 
   const htmlSources = [
-    '材料4つ以内レシピ.html',
+    'four-ingredients.html',
     'range-recipe.html'
   ];
 
