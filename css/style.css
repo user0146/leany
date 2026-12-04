@@ -3,7 +3,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
 }
 :root {
     --mintgreen:#a8e6cf;
@@ -13,7 +13,9 @@
     --green:#294b2b;
     --winered:#5d2533;
     --wine:#5d2533;
-    --cream:#fff8eb;
+    --cream:#fbfaf4;
+    --sage: #a9bd8a;
+    --line: #d8dfca;
 }
 
 html {
@@ -22,13 +24,17 @@ html {
 }
 
 body {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #fff7d2;
-  color: #333;
-  line-height: 1.6;
-  overflow-x: clip;
+  background: var(--cream);
+  color: var(--green);
 }
+
+/*  仮  
+.vegetable-page {
+  background: var(--veg-cream);
+  color: var(--veg-green);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+}
+  */
 
 img {
   max-width: 100%;
@@ -106,110 +112,108 @@ img {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 130;
-  width: 100%;
-  background-color: #fcfbfa;
-  border-bottom: 1px solid #eee8dc;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  z-index: 150;
+  background-color: rgba(255, 255, 250, 0.97);
+  border-bottom: 1px solid #e8e8df;
 }
 
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 32px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+    /* ナビゲーションを下段に横一列で整頓 */
+.header-inner nav {
+  width: 100%;
+  order: 3; /* 検索・ログインより下に配置 */
+  border-top: 1px solid #eef0e6;
+  padding: 8px 0;
+}
 
-
-.logo a {
-  color: inherit;
+.brand {
+  color: var(--green);
+  font: 500 30px/1 Georgia, serif;
+  letter-spacing: .02em;
   text-decoration: none;
-}
-
-.site-nav {
-  width: 100%;
-  background-color: #a8e6cf;
+  white-space: nowrap;
 }
 
 .nav-list {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  list-style: none;
-  width: 100%;
-  margin: 0 auto;
+  gap: 8px 24px;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.nav-item {
-  flex: 0 0 auto;
-}
-
-.nav-item a {
-  display: block;
-  padding: 12px 16px;
-  color: #5d2533;
+.nav-list a {
+  color: #344334;
+  font: 500 13px/1.6 "Yu Gothic", "Meiryo", sans-serif;
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: bold;
-  position: relative;
-  transition: color 0.2s, background-color 0.2s;
+  white-space: nowrap; /* 文字の途中改行を防止 */
+  transition: color .2s ease;
 }
 
-.nav-item a:hover {
-  color: #1f3d2e;
-  background-color: rgba(255, 255, 255, 0.35);
+.nav-list a:hover,
+.nav-list a[aria-current="page"] { 
+  color: #78934f;
+  font-weight: bold; 
+  }
+
+  /* 右上の検索 */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto; /* 右端に固定 */
 }
 
-.nav-item.active a::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 10%;
-  width: 80%;
-  height: 5px;
-  background-color: #2d5a43;
-  border-radius: 2px 2px 0 0;
-}
 
-  /* 検索ボックス*/
-.search-box {
+.header-tools .search-box {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
 
 /* 検索バーの入力欄*/
-#search-input {
-  width: 240px;
-  padding: 8px 38px 8px 14px; /* 文字が🔍に重ならないように */
-  border: 1px solid #ccc;
+.header-tools #search-input {
+  width: 180px;
+  padding: 7px 34px 7px 14px; /* 文字が🔍に重ならないように */
+  border: 1px solid #cfd6c4;
   border-radius: 20px;
+  background: #fff;
   outline: none;
   font-size: 0.9rem;
-  box-sizing: border-box;
 }
 
-#search-input:focus {
-  border-color: #88c9b3;
+.header-tools #search-input:focus {
+  border-color: var(--green);
 }
 
 /* 🔍ボタン */
-#search-btn {
+.header-tools #search-btn {
   position: absolute;
-  right: 6px; 
+  right: 8px; 
   background: transparent;
-  border: none;
-  padding: 0;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 0;
   cursor: pointer;
-  color: #2d5a43;
-  border-radius: 50%;
-  transition: background-color 0.2s;
 }
-
-#search-btn:hover {
-  background-color: #e8f5f0;
+/*ログインボタンの文字色*/
+.header-tools .auth-status-link {
+  color:#fff;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: "Yu Gothic";
+  font-weight: 500;
 }
 
 /* 検索結果エリア */
@@ -284,23 +288,32 @@ img {
 
 
 .view-btn {
-  display: inline-block;
-  padding: 8px 18px;
-  background-color: #88c9b3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;      /* 文字の長さにぴったりの幅にする（無駄な横余白を防ぐ） */
+  max-width: 100%;         /* 親枠（ワインレッドの領域）からはみ出さないように制限 */
+  padding: 10px 20px;
+  background-color: var(--sage);
   color: #2d5a43;
   border: none;
-  border-radius: 20px;
-  font-weight: bold;
+  border-radius: 999px;    /* 改行して2行になっても綺麗な丸みを保つ */
+  font-weight: 500;
+  font-size: clamp(0.75rem, 1.8vw, 0.85rem); /* 画面幅に合わせて文字サイズを自動調整 */
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;   /* リンクの下線を消す */
+  white-space: normal;     /* 狭い画面では自動で折り返してはみ出しを防ぐ */
   cursor: pointer;
-  font-size: 0.85rem;
-  white-space: nowrap;
   transition: transform 0.2s, background-color 0.2s;
 }
 
 .view-btn:hover {
-  background-color: #a8e6cf;
+  background-color: #7c8b66;
+  color: var(--cream);
   transform: scale(1.03);
 }
+
 
 /* おすすめレシピのスライダー */
 
@@ -364,6 +377,17 @@ img {
   justify-content: center;
   background-color: #5d2533;
 }
+.slide-info,
+.slide-info h2,
+.slide-info p,
+.slide-info a {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 500;
+}
+.slide-info h2{
+  font-weight: 600;
+}
+
 
 .slide-info h2 {
   font-size: 1.6rem;
@@ -1164,7 +1188,7 @@ margin-top: 10px;
   ========================================== */
 /* Latest Recipes */
 .section-title {
- font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+ font-family: "Yu Mincho";
  font-size: 1.3rem;
  text-align: center;
  color: #5d2533;
@@ -1173,7 +1197,7 @@ margin-top: 10px;
 }
 .latest-recipes-grid {
  display: grid;
- grid-template-columns: repeat(3, minmax(0, 1fr));
+ grid-template-columns: repeat(3, minmax(0, 1fr));/*3列繰り返す、スペースを均等に3等分*/
  gap: 20px;
  width: 100%;
 }
@@ -1188,6 +1212,10 @@ margin-top: 10px;
  min-width: 0;
  flex-grow: 1; /* 親の<a>タグいっぱいに広げる */
  background-color: #fff; /* カード全体の背景色を白に統一 */
+ border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 .latest-recipes-grid .recipe-card-img {
  position: relative;
@@ -1211,14 +1239,24 @@ margin-top: 10px;
  flex-direction: column;
  flex-grow: 1;
 }
+.latest-recipes-grid .recipe-card-body p {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 0.9rem;   /* 約12.8px */
+  color: #555;         /* 少し落ち着いたグレーにするとタイトルが引き立ちます */
+  line-height: 1.7;    /* 行間を少し広げて読みやすく */
+  margin-top: 4px;     /* 上のタイトル（<h3>）との隙間 */
+}
+
+
 .recipe-badge {
  position: absolute;
  bottom: 8px;
  left: 8px;
- background-color: rgba(136, 201, 179, 0.95);
+ background-color: var(--sage);
  color: #2d5a43;
+ font-family: "Yu Gothic";
  font-size: 0.7rem;
- font-weight: bold;
+ font-weight: 450;
  padding: 3px 8px;
  border-radius: 10px;
 }

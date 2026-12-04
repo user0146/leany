@@ -10,12 +10,14 @@
 }
 
 /* このページだけのヘッダー */
+/*
 .vegetable-page .veg-site-header {
   position: relative;
   z-index: 150;
   background: rgba(255,255,250,.97);
   border-bottom: 1px solid #e8e8df;
 }
+
 .vegetable-page .veg-header-inner {
   max-width: 1240px;
   min-height: 68px;
@@ -42,7 +44,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
+}*/
 .vegetable-page .veg-nav-list a {
   color: #344334;
   font: 500 13px/1.6 "Yu Gothic", "Meiryo", sans-serif;
@@ -129,7 +131,7 @@
   font-weight: 500;
   line-height: 2;
 }
-.vegetable-page .menu-hero .leaf { display: none; }
+.menu-hero .leaf { display: none; }
 
 /* 共通ポイント：既存のガイドには触れず、このセクションだけ調整 */
 .vegetable-page .common-section {

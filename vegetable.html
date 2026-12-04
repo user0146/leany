@@ -13,61 +13,63 @@
   <script src="js/script.js" defer></script>
   <script src="js/search-all.js" defer></script>
   <link rel="stylesheet" href="css/auth-status.css">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body class="vegetable-page">
   <div class="home-screen">
     <!-- 野菜ページ専用ヘッダー -->
-<header class="veg-site-header">
-  <div class="veg-header-inner">
+ <header class="site-header">
+  <div class="header-inner">
 
-    <a href="index.html" class="veg-brand">Leany</a>
+    <a href="index.html" class="brand">Leany</a>
 
     <nav aria-label="メインナビゲーション">
-      <ul class="veg-nav-list">
+      <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
         <li><a href="diagnosis.html">今日のごはん診断</a></li>
         <li><a href="only-recipe.html">〇〇だけレシピ</a></li>
-        <li>
-          <a href="vegetable.html" aria-current="page">
-            野菜の見分け方
-          </a>
-        </li>
+        <li><a href="vegetable.html" aria-current="page">野菜の見分け方</a></li>
         <li><a href="diet.html">ダイエットレシピ</a></li>
-        <li><a href="材料4つ以内レシピ.html">材料４つ以内レシピ</a></li>
+        <li><a href="four-ingredients.html">材料４つ以内レシピ</a></li>
         <li><a href="range-recipe.html">レンジでレシピ</a></li>
       </ul>
     </nav>
 
-    <div class="veg-header-tools">
+    <div class="header-tools">
       <div class="search-box">
         <input type="text" id="search-input" placeholder="Search">
-    <button type="button" id="search-btn" aria-label="検索">
-  <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="10" cy="10" r="7"></circle>
-    <line x1="22" y1="22" x2="15" y2="15"></line>
-  </svg>
-</button>
+          <button type="button" id="search-btn" aria-label="検索">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="16" height="16"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+               <circle cx="10" cy="10" r="7"></circle>
+               <line x1="22" y1="22" x2="15" y2="15"></line>
+            </svg>
+          </button>
       </div>
 
       <div id="auth-status"
            class="auth-status"
            data-auth-url="auth.html">
         <a href="auth.html" class="auth-status-link">ログイン</a>
-      </div>
+       </div>
     </div>
 
   </div>
-</header>
+ </header>
 
-<div id="search-results" class="global-search-results"></div>
+ <div id="search-results" class="global-search-results"></div>
 
     <!-- メイン -->
     <main>
 
       <!-- 野菜の見分け方タイトル -->
-<section class="menu-hero">
+ <section class="menu-hero">
 
   <h1>
     おいしい野菜の<br>
@@ -79,11 +81,11 @@
     わかりやすくご紹介します。
   </p>
 
-</section>
+ </section>
  
       <!-- 共通のポイント -->
       <!-- 共通のポイント -->
-<section class="common-section">
+ <section class="common-section">
 
   <div class="common-heading">
     <h2>
@@ -115,7 +117,7 @@
     </div>
 
   </div>
-</section>
+ </section>
  
       <!-- 野菜の見分け方ガイド -->
       <section class="guide-section">

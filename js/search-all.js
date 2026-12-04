@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // HTMLからレシピ情報を取得
     const HTML_SOURCES = [
         {
-            file: '材料4つ以内レシピ.html',
+            file: 'four-ingredients.html',
             categoryLabel: '材料4つ以内'
         },
         {
