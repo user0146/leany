@@ -3,7 +3,7 @@ const recipeData = {
  "tofu-cheese": {
    title: "豆腐のお好み焼きボウル",
    subtitle: "ヘルシーで満足感たっぷり",
-   image: "images/豆腐お好み焼きボウル.jpg",
+   image: "images/豆腐のお好み焼きボウル.jpg",
    ingredients: [
      { name: "豆腐", amount: "150g" },
      { name: "豚肉", amount: "70g" },
@@ -44,7 +44,7 @@ const recipeData = {
  "tyoukatu-doria": {
    title: "腸活ミラノ風ドリア",
    subtitle: "えのきでかさ増しヘルシードリア",
-   image: "images/ミラノ風ドリア.jpg",
+   image: "images/腸活ミラノ風ドリア.jpg",
    ingredients: [
      { name: "♥ご飯", amount: "80g" },
      { name: "♥えのき", amount: "1/2袋" },
@@ -101,7 +101,7 @@ const recipeData = {
  "enoki-cheese": {
    title: "エノキで腸活！カリモチ豆腐とエノキのチーズ焼き",
    subtitle: "カリカリもちもち食感",
-   image: "images/豆腐とエノキのチーズ焼き.jpg",
+   image: "images/カリもち豆腐とえのきのチーズ焼き.jpg",
    ingredients: [
      { name: "絹豆腐", amount: "150g" },
      { name: "えのき", amount: "一袋" },
@@ -120,7 +120,7 @@ const recipeData = {
  "shyoga-soup": {
    title: "えのき白菜の生姜スープ",
    subtitle: "生姜の力で体の芯から温まる",
-   image: "images/エノキ白菜の生姜スープ.jpg",
+   image: "images/えのき白菜の生姜スープ.jpg",
    ingredients: [
      { name: "白菜", amount: "1/8切れ" },
      { name: "えのき", amount: "一袋" },
@@ -144,7 +144,7 @@ const recipeData = {
  "kim-tonpei": {
    title: "キムとんぺい",
    subtitle: "レンジで作れるヘルシーとんぺい焼き",
-   image: "images/キムトンペイ.jpg",
+   image: "images/キムとんぺい.jpg",
    ingredients: [
      { name: "卵", amount: "2個" },
      { name: "えのき", amount: "一袋" },
@@ -360,7 +360,7 @@ const recipeData = {
  "sakekinoko-deshijyouyu": {
    title: "栄養満点＆ヘルシー！！鮭ときのこだし醤油丼",
    subtitle: "糖質や脂質を控えたいときにおすすめ！！",
-   image: "images/鮭ときのこだし醤油丼.jpg",
+   image: "images/鮭ときのこのだし醤油丼.jpg",
    ingredients: [
      { name: "鮭", amount: "一切れ" },
      { name: "えのき", amount: "1/3" },
@@ -383,7 +383,7 @@ const recipeData = {
  "cream-rezooto": {
    title: "どろ旨濃厚な激やせクリームリゾット",
    subtitle: "我慢しない大人の本気ダイエット主食！！",
-   image: "images/クリームリゾット.jpg",
+   image: "images/クリームリゾット.jpg",
    ingredients: [
      { name: "ピザ用チーズ", amount: "適量" },
      { name: "卵黄", amount: "一つ" },
