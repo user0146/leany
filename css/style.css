@@ -1286,15 +1286,16 @@ margin-top: 10px;
  display: inline-block;
  background-color: #5d2533;
  color: #fff7d2;
+ font-family: "Yu Gothic", "Meiryo", sans-serif;
  font-size: 0.65rem;
- font-weight: bold;
+ font-weight: 450;
  padding: 2px 6px;
  border-radius: 4px;
  margin-bottom: 4px;
  width: fit-content;
 }
 .tip-card h3 {
- font-size: 0.9rem;
+ font-size: 1.1rem;
  color: #2d5a43;
  margin-bottom: 6px;
 }
