@@ -1212,6 +1212,10 @@ margin-top: 10px;
  min-width: 0;
  flex-grow: 1; /* 親の<a>タグいっぱいに広げる */
  background-color: #fff; /* カード全体の背景色を白に統一 */
+ border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 .latest-recipes-grid .recipe-card-img {
  position: relative;
@@ -1235,14 +1239,24 @@ margin-top: 10px;
  flex-direction: column;
  flex-grow: 1;
 }
+.latest-recipes-grid .recipe-card-body p {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 0.9rem;   /* 約12.8px */
+  color: #555;         /* 少し落ち着いたグレーにするとタイトルが引き立ちます */
+  line-height: 1.7;    /* 行間を少し広げて読みやすく */
+  margin-top: 4px;     /* 上のタイトル（<h3>）との隙間 */
+}
+
+
 .recipe-badge {
  position: absolute;
  bottom: 8px;
  left: 8px;
- background-color: rgba(136, 201, 179, 0.95);
+ background-color: var(--sage);
  color: #2d5a43;
+ font-family: "Yu Gothic";
  font-size: 0.7rem;
- font-weight: bold;
+ font-weight: 450;
  padding: 3px 8px;
  border-radius: 10px;
 }
