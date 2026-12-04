@@ -125,7 +125,7 @@
   padding: 20px;
   background-color: #F7F0DF;
   border-radius: 15px;
-  border-left: 5px solid #a8e6e6cf;
+  border-left: 5px solid #a9bd8a;
 }
 
 .question h3 {
@@ -144,7 +144,7 @@
 }
 
 .question label:hover {
-  background-color: #a8e6e6cf;
+  background-color: #dfded7;
 }
 
 .question input {
