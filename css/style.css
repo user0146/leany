@@ -110,21 +110,29 @@ img {
 
 /* ヘッダー・ナビゲーション */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 150;
-  background-color: rgba(255,255,250,.97);
+  background-color: rgba(255, 255, 250, 0.97);
   border-bottom: 1px solid #e8e8df;
 }
 
 .header-inner {
   max-width: 1240px;
-  min-height: 68px;
   margin: 0 auto;
-  padding: 10px 32px;
+  padding: 12px 32px 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 12px 24px;
+}
+    /* ナビゲーションを下段に横一列で整頓 */
+.header-inner nav {
+  width: 100%;
+  order: 3; /* 検索・ログインより下に配置 */
+  border-top: 1px solid #eef0e6;
+  padding: 8px 0;
 }
 
 .brand {
@@ -140,7 +148,7 @@ img {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px 26px;
+  gap: 8px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -150,75 +158,60 @@ img {
   color: #344334;
   font: 500 13px/1.6 "Yu Gothic", "Meiryo", sans-serif;
   text-decoration: none;
+  white-space: nowrap; /* 文字の途中改行を防止 */
   transition: color .2s ease;
 }
 
-.nav-list a:hover,.nav-list a[aria-current="page"] { 
-  color: #78934f; }
+.nav-list a:hover,
+.nav-list a[aria-current="page"] { 
+  color: #78934f;
+  font-weight: bold; 
+  }
+
+  /* 右上の検索 */
 .header-tools {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
+  gap: 14px;
+  margin-left: auto; /* 右端に固定 */
 }
 
 
-  /* 検索ボックス*/
 .header-tools .search-box {
-  /*
   position: relative;
   display: inline-flex;
   align-items: center;
-  */
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 
 /* 検索バーの入力欄*/
 .header-tools #search-input {
-  /*
-  width: 240px;
-  padding: 8px 38px 8px 14px; /* 文字が🔍に重ならないように 
-  border: 1px solid #ccc;
-  border-radius: 20px;
-  outline: none;
-  font-size: 0.9rem;
-  box-sizing: border-box;
-  */
-  width: 130px;
-  padding: 7px 10px;
+  width: 180px;
+  padding: 7px 34px 7px 14px; /* 文字が🔍に重ならないように */
+  border: 1px solid #cfd6c4;
   border-radius: 20px;
   background: #fff;
-  font-size: 12px; 
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.header-tools #search-input:focus {
+  border-color: var(--green);
 }
 
 /* 🔍ボタン */
 .header-tools #search-btn {
-  /*position: absolute;
-  right: 6px; 
+  position: absolute;
+  right: 8px; 
   background: transparent;
-  border: none;
-  padding: 0;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: #2d5a43;
-  border-radius: 50%;
-  transition: background-color 0.2s;
-  */
   border: 0;
-  background: transparent;
   cursor: pointer;
-  font-size: 18px;
 }
+/*ログインボタンの文字色*/
 .header-tools .auth-status-link {
-  color: var(--green);
+  color:#fff;
   font-size: 12px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 /* 検索結果エリア */
