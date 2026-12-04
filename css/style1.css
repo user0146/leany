@@ -14,19 +14,6 @@ body {
    display: none !important;
 }
 
-/* ------共通カラー設定--------- */
-:root {
-    --mintgreen:#a8e6cf;
-    --white:#fff;
-    --brawn:#333;
-    --brown:#333;
-    --green:#2d5a43;
-    --winered:#5d2533;
-    --wine:#5d2533;
-    --cream:#fff8eb
-}
-
-
 
 
 /* ------ローディング画面--------- */
@@ -270,6 +257,12 @@ body {
 }
 
 
+.slider-arrow.prev {
+   left: 15px;
+}
+.slider-arrow.next {
+   right: 15px;
+}
 /* インジケーター */
 .dots-container {
    display: flex;
