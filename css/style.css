@@ -143,12 +143,19 @@ img {
   white-space: nowrap;
 }
 
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px; /* 上段（基本・診断・野菜）と下段（レシピ4つ）の間隔 */
+}
+
 .nav-list {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 6px 24px;
   margin: 0;
   padding: 0;
   list-style: none;

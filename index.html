@@ -31,7 +31,7 @@
 -->
 
   <!-- ホーム画面 -->
-<body class="vegetable-page">
+<body>
   <div id="home-screen">
   <!-- 共通ヘッダー -->
   <header class="site-header">
@@ -39,18 +39,21 @@
 
       <a href="index.html" class="brand">Leany</a>
 
-       <nav aria-label="メインナビゲーション">
-        <ul class="nav-list">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="diagnosis.html">今日のごはん診断</a></li>
-          <li><a href="only-recipe.html">〇〇だけレシピ</a></li>
-          <li><a href="vegetable.html">野菜の見分け方</a></li>
-          <li><a href="diet.html">ダイエットレシピ</a></li>
-          <li><a href="four-ingredients.html">材料４つ以内レシピ</a></li>
-          <li><a href="range-recipe.html">レンジでレシピ</a></li>
-        </ul>
-      </nav>
+       <nav aria-label="メインナビゲーション" class="site-nav">
+          <ul class="nav-list nav-list--primary">
+           <li><a href="index.html" aria-current="page">Home</a></li>
+           <li><a href="diagnosis.html">今日のごはん診断</a></li>
+           <li><a href="vegetable.html">野菜の見分け方</a></li>
+         </ul>
 
+         <ul class="nav-list nav-list--recipes">
+           <li><a href="only-recipe.html">〇〇だけレシピ</a></li>
+           <li><a href="diet.html">ダイエットレシピ</a></li>
+           <li><a href="four-ingredients.html">材料４つ以内レシピ</a></li>
+           <li><a href="range-recipe.html">レンジでレシピ</a></li>
+         </ul>
+       </nav>
+    
       <div class="header-tools">
         <div class="search-box">
           <input type="text" id="search-input" placeholder="Search">
@@ -126,7 +129,7 @@
             </div>
 
             <div class="slide-info">
-              <p class="slide-sub"></p>
+              <p class="slide-sub">〇〇だけレシピ</p>
               <h2>つくね親子丼風</h2>
               <p class="slide-desc">ふわっとジューシー！とろーり卵の絶品丼</p>
               <a href="only-recipe.html" class="view-btn">〇〇だけレシピはこちら</a>
@@ -276,6 +279,6 @@
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-client.js"></script>
 <script src="js/auth-status.js"></script>
-</body>
+
 </body>
 </html>
