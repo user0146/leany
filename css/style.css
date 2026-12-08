@@ -205,6 +205,7 @@ img {
   background: transparent;
   border: 0;
   cursor: pointer;
+  top: 3.5px;
 }
 /*ログインボタンの文字色*/
 .header-tools .auth-status-link {
