@@ -60,22 +60,26 @@
   flex-shrink: 0;
 }
 .vegetable-page .veg-header-tools .search-box {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
 }
 .vegetable-page .veg-header-tools #search-input {
-  width: 130px;
-  padding: 7px 10px;
+  width: 180px;
+  padding: 7px 34px 7px 14px; /* 文字が🔍に重ならないように */
+  border: 1px solid #cfd6c4;
   border-radius: 20px;
   background: #fff;
-  font-size: 12px;
+  outline: none;
+  font-size: 0.9rem;
 }
 .vegetable-page .veg-header-tools #search-btn {
-  border: 0;
+    position: absolute;
+  right: 8px; 
   background: transparent;
+  border: 0;
   cursor: pointer;
-  font-size: 18px;
+  top: 3.5px;
 }
 .vegetable-page .veg-header-tools .auth-status-link {
   color: var(--veg-green);

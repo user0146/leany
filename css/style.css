@@ -1015,37 +1015,69 @@ margin-top: 10px;
 }
 
 /* ===== 野菜の検索 ===== */
- 
-.vegetable-search {
-  max-width: 500px;
-  margin: 0 auto 30px;
+
+/* .header-tools .search-box {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.header-tools #search-input {
+  width: 180px;
+  padding: 7px 34px 7px 14px; /* 文字が🔍に重ならないように 
+  border: 1px solid #cfd6c4;
+  border-radius: 20px;
+  background: #fff;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.header-tools #search-input:focus {
+  border-color: var(--green);
+}
+
+/* 🔍ボタン 
+.header-tools #search-btn {
+  position: absolute;
+  right: 8px; 
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  top: 3.5px;
+} */
+
+.vegetable-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
 }
  
-.vegetable-search input {
-  width: 100%;
-  padding: 15px 45px 15px 20px;
-  border: 1px solid #d9c8cc;
-  border-radius: 30px;
-  background: #fffdfa;
-  font-size: 15px;
-  color: #5d2533;
+.vegetable-search #vegetable-search {
+  width: 250px;
+  padding: 10px 34px 10px 14px; /* 文字が🔍に重ならないように */
+  border: 1px solid #cfd6c4;
+  border-radius: 20px;
+  background: #fff;
   outline: none;
-  box-sizing: border-box;
+  font-size: 0.9rem;
+  
 }
 .vegetable-search input:focus {
-  border-color: #5d2533;
+  border-color: var(--green);
 }
- 
-.search-icon {
+.vegetable-search #search-btn {
   position: absolute;
-  right: 18px;
-  top: 50%;
+  right: 12px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  top: 53%;
   transform: translateY(-50%);
-  pointer-events: none;
-  font-size: 18px;
 }
- 
+
+
 #search-empty {
   text-align: center;
   color: #777;
