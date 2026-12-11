@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "味付き食品",
                title: "豚キャベ",
-               image:"images/butakyabe.jpg",
+               image:"images/豚キャベ.jpg",
                description: "味付け肉で作れる",
                ingredients: [
                    "味付き豚肉：１００ｇ",
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id:"味付き食品",
                title:"焼肉丼",
-               image:"images/yakiniku-don.jpg",
+               image:"images/焼肉丼.jpg",
                description:"味付き肉で作れる",
                ingredients: [
                    "味付き焼肉 : １００ｇ",
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id:"味付き食品",
                title:"つくね親子丼風",
-               image:"images/tukune-don.jpg",
+               image:"images/つくね親子丼風.jpg",
                description:"味付けつくねで作れる",
                ingredients: [
                    "味付きつくね : ３～４個",
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id:"味付き食品",
                title:"サラダチキン親子丼風",
-               image:"images/sarada-don.jpg",
+               image:"images/サラダチキン親子丼風.jpg",
                description:"サラダチキンで作れる",
                ingredients: [
                    "サラダチキン:１個",
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id:"味付け食品",
                title:"チキンサンド",
-               image:"images/sarada-sand.jpg",
+               image:"images/チキンサンド.jpg",
                description:"サラダチキンで作る",
                ingredients: [
                    "サラダチキン:１個",
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id:"味付き食品",
                title:"チキンパスタ",
-               image:"images/sarada-pasta.jpg",
+               image:"images/チキンパスタ.jpg",
                description:"サラダチキンで作る",
                ingredients: [
                    "サラダチキン:１個",
@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "缶詰",
                title: "サバ缶丼",
-               image:"images/saba-don.jpg",
+               image:"images/サバ缶丼.jpg",
                description: "サバ缶で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "缶詰",
                title: "サバ味噌丼",
-               image:"images/sabamiso-don.jpg",
+               image:"images/サバ味噌丼.jpg",
                description: "サバ缶で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "缶詰",
                title: "ツナ卵丼",
-               image:"images/tuna-don.jpg",
+               image:"images/ツナ卵丼.jpg",
                description: "ツナ缶で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "缶詰",
                title: "コンビーフ丼",
-               image:"images/conbeef-don.jpg",
+               image:"images/コーンビーフ丼.jpg",
                description: "コンビーフ缶で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -199,7 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "缶詰",
                title: "卵とじ牛丼",
-               image:"images/tamatoji-don.jpg",
+               image:"images/卵とじ牛丼.jpg",
                description: "牛丼の具で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -215,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "缶詰",
                title: "焼き鳥丼",
-               image:"images/yakitori-don.jpg",
+               image:"images/焼き鳥丼.jpg",
                description: "焼き鳥缶で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -231,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "缶詰",
                title: "焼き鳥親子丼風",
-               image:"images/yakitoritama-don.jpg",
+               image:"images/焼き鳥親子丼風.jpg",
                description: "焼き鳥缶で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -252,7 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "冷凍食品",
                title: "餃子スープ",
-               image:"images/gyoza-soup.jpeg",
+               image:"images/餃子スープ.jpg",
                description: "冷凍餃子で作れる",
                ingredients: [
                    "冷凍餃子：４～５個",
@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "チーズ餃子",
-               image:"images/tizu-gyoza.jpg",
+               image:"images/チーズ餃子.jpg",
                description: "冷凍疑餃子で作れる",
                ingredients: [
                    "冷凍餃子:５個",
@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "冷凍食品",
                title: "冷凍唐揚げの即席親子丼",
-               image:"images/karaage-don.jpg",
+               image:"images/即席親子丼.jpg",
                description: "冷凍唐揚げで作れる",
                ingredients: [
                    "冷凍唐揚げ：３～４個",
@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "冷凍食品",
                title: "カレー唐揚げ丼",
-               image:"images/karekara-don.jpg",
+               image:"images/カレーからあげ丼.jpg",
                description: "冷凍唐揚げで作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -324,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "なんちゃってチキン南蛮",
-               image:"images/tikinnaban.jpg",
+               image:"images/チキン南蛮.jpg",
                description: "冷凍唐揚げで作れる",
                ingredients: [
                    "冷凍唐揚げ:４個",
@@ -340,7 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "焼きおにぎり茶漬け",
-               image:"images/yakioni.jpg",
+               image:"images/焼きおにぎり茶漬け.jpg",
                description: "冷凍焼きおにぎりで作れる",
                ingredients: [
                    "冷凍焼きおにぎり:１個",
@@ -356,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "焼きおにぎりチーズ",
-               image:"images/yakioni-tizu.jpg",
+               image:"images/焼きおにぎりチーズ.jpg",
                description: "冷凍焼きおにぎりで作れる",
                ingredients: [
                    "冷凍焼きおにぎり:１個",
@@ -371,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "釜玉うどん",
-               image:"images/kamatama-udon.jpg",
+               image:"images/釜たまうどん.jpg",
                description: "冷凍うどんで作れる",
                ingredients: [
                    "冷凍うどん:１玉",
@@ -387,7 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "レンジ肉うどん",
-               image:"images/niku-udon.jpg",
+               image:"images/レンジ肉うどん.jpg",
                description: "冷凍うどんで作れる",
                ingredients: [
                    "冷凍うどん:１玉",
@@ -405,7 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "ほうれん草卵とじ",
-               image:"images/hourensou-tamago.jpg",
+               image:"images/ほうれん草卵とじ.jpg",
                description: "冷凍ほうれん草で作れる",
                ingredients: [
                    "冷凍ほうれん草:８０ｇ",
@@ -423,7 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "ふわたまチャーハン",
-               image:"images/fuwatama-cha.jpg",
+               image:"images/ふわたまチャーハン.jpg",
                description: "冷凍チャーハンで作れる",
                ingredients: [
                    "冷凍チャーハン:１袋",
@@ -440,7 +440,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "ツナブロッコリー",
-               image:"images/tunaburo.jpg",
+               image:"images/ツナブロッコリー.jpg",
                description: "冷凍ブロッコリーで作れる",
                ingredients: [
                    "冷凍ブロッコリー:１００ｇ",
@@ -456,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "チーズポテト",
-               image:"images/ti-pote.jpg",
+               image:"images/チーズポテト.jpg",
                description: "冷凍ポテトで作れる",
                ingredients: [
                    "冷凍フライドポテト:１００ｇ",
@@ -473,7 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "冷凍食品",
                title: "チーズハンバーグ丼",
-               image:"images/tizuhan.jpeg",
+               image:"images/チーズハンバーグ丼.jpg",
                description: "冷凍ハンバーグで作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -493,7 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                id: "カット野菜",
                title: "野菜卵とじ",
-               image:"images/yasatamatoji.jpg",
+               image:"images/野菜卵とじ.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "カット野菜：１００ｇ",
@@ -508,26 +508,9 @@ document.addEventListener("DOMContentLoaded", () => {
                ]
            },
            {
-               id: "カット野菜",
-               title: "豚キャベツ",
-               image:"images/butakyabetu.jpg",
-               description: "カット野菜で作れる",
-               ingredients: [
-                   "カット野菜：１５０ｇ",
-                   "豚小間切れ肉：１００ｇ",
-                   "ポン酢：大さじ１"
-               ],
-               steps: [
-                   "耐熱容器にキャベツを入れる。",
-                   "豚肉を広げて乗せる。",
-                   "ふんわりラップして６００Ｗで４分加熱する。",
-                   "豚肉に火が通ったらポン酢をかけて完成！"
-               ]
-           },
-           {
                 id: "カット野菜",
                title: "豚キャベツ丼",
-               image:"images/butakyabe-don.jpg",
+               image:"images/豚キャベツ丼.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -545,7 +528,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "中華野菜スープ",
-               image:"images/chuka-soup.jpeg",
+               image:"images/中華野菜スープ.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "カット野菜：１００ｇ",
@@ -561,7 +544,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "焼肉丼",
-               image:"images/yakinikudon.jpg",
+               image:"images/焼肉丼.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -579,7 +562,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "簡単ポトフ",
-               image:"images/potofu.jpg",
+               image:"images/簡単ポトフ.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "カット野菜：１００ｇ",
@@ -596,7 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "ロコモコ丼風",
-               image:"images/rokomoko-don.jpg",
+               image:"images/簡単ロコモコ丼.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -616,7 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "ツナ野菜丼",
-               image:"images/tunayasai-don.jpg",
+               image:"images/ツナ野菜丼.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -633,7 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "ツナ野菜サラダ",
-               image:"images/tunasarada.jpg",
+               image:"images/ツナ野菜サラダ.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "カットサラダ：１袋",
@@ -649,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "レンジ野菜炒め",
-               image:"images/yasaiitame.jpg",
+               image:"images/レンジ野菜炒め.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "カット野菜：１５０ｇ",
@@ -666,7 +649,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "レンジ野菜丼",
-               image:"images/yasai-don.jpg",
+               image:"images/レンジ野菜丼.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -684,7 +667,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "レンジ野菜カレー",
-               image:"images/kare-.jpg",
+               image:"images/レンジ野菜カレー.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "ご飯:１杯",
@@ -704,7 +687,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "レンジ豚野菜蒸し",
-               image:"images/musiyasai.jpg",
+               image:"images/レンジ豚野菜蒸し.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "カット野菜：１５０ｇ",
@@ -721,7 +704,7 @@ document.addEventListener("DOMContentLoaded", () => {
            {
                 id: "カット野菜",
                title: "レンジ蒸し鶏",
-               image:"images/musidori.jpeg",
+               image:"images/レンジ蒸し鶏.jpg",
                description: "カット野菜で作れる",
                ingredients: [
                    "カット野菜：１５０ｇ",
