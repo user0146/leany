@@ -741,30 +741,38 @@ function showAllDishes() {
     Object.keys(recipes).forEach(category => {
         const items = recipes[category];
         if (!items) return;
+items.forEach((recipe, index) => {
 
-        items.forEach((recipe, index) => {
-            const card = createRecipeCard({
-                href: `recipe/only-${category}-${String(index + 1).padStart(2, "0")}.html`,
-                image: recipe.image,
-                title: recipe.title,
-                description: recipe.description
-            });
+    // カット野菜カテゴリーは、02番に「豚キャベ」があるため
+    // 2件目以降のリンク番号を1つ進める
+    const fileNumber =
+        category === "vegetables" && index >= 1
+            ? index + 2
+            : index + 1;
 
-            if (card) {
-                // script.js のフィルター機能と連動させるための属性
-                card.dataset.category = category;
-                card.classList.add("recipe-link");
+    const card = createRecipeCard({
+        href: `recipe/only-${category}-${String(fileNumber).padStart(2, "0")}.html`,
+        image: recipe.image,
+        title: recipe.title,
+        description: recipe.description
+    });
 
-                // 材料4つ以内レシピと同じ左上バッジを挿入
-                const imgBox = card.querySelector(".cat-card-img") || card;
-                const badge = document.createElement("span");
-                badge.className = "cat-badge category";
-                badge.textContent = categoryBadges[category] || category;
-                imgBox.appendChild(badge);
-            }
+    if (card) {
+        // script.js のフィルター機能と連動させるための属性
+        card.dataset.category = category;
+        card.classList.add("recipe-link");
 
-            dishList.appendChild(card);
-        });
+        // 材料4つ以内レシピと同じ左上バッジを挿入
+        const imgBox = card.querySelector(".cat-card-img") || card;
+        const badge = document.createElement("span");
+        badge.className = "cat-badge category";
+        badge.textContent = categoryBadges[category] || category;
+        imgBox.appendChild(badge);
+    }
+
+    dishList.appendChild(card);
+});
+        
     });
 
     dishSection.hidden = false;
